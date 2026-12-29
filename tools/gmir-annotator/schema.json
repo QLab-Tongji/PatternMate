@@ -1,0 +1,107 @@
+{
+  "version": "0.1.0",
+  "project": "AI4Manufacturing garment pattern annotation",
+  "case_statuses": [
+    "collected",
+    "vlm_preannotated",
+    "semantic_reviewed",
+    "dxf_parseable",
+    "dxf_cleaned",
+    "pattern_pending",
+    "pattern_annotating",
+    "pattern_reviewed",
+    "ir_generated",
+    "approved",
+    "needs_fix"
+  ],
+  "fields": {
+    "sample": {
+      "collector": ["A", "B", "C", "unknown"],
+      "collection_channel": ["knit", "woven", "sample_reverse_dxf", "mixed", "unknown"],
+      "category": ["tshirt", "polo", "shirt", "blouse", "hoodie", "other"],
+      "target_gender": ["male", "female", "unisex", "unknown"],
+      "size_group": ["single_size", "multi_size", "unknown"],
+      "source": ["factory", "cad_archive", "web_reference", "manual_collection", "other"]
+    },
+    "scene": {
+      "usage": ["workplace", "casual", "fashion", "sports"]
+    },
+    "visual_style": {
+      "style_tags": [
+        "basic", "minimal", "conservative", "casual", "unisex", "quiet_luxury",
+        "sporty", "athleisure", "streetwear", "preppy", "business", "commuter", "workwear", "outdoor",
+        "elegant", "romantic", "sweet", "hot_girl",
+        "retro", "vintage_washed", "y2k", "artistic", "avant_garde", "niche", "oriental", "punk"
+      ]
+    },
+    "body_culture": {
+      "coverage": ["high", "medium", "low", "unknown"],
+      "fit": ["tight", "fitted", "regular", "relaxed", "oversized", "unknown"],
+      "activity": ["low", "medium", "high", "unknown"],
+      "visual_focus": ["upper_body", "waist", "shoulder", "chest", "neckline", "none", "unknown"],
+      "body_preference": ["show_curve", "hide_curve", "neutral", "unknown"],
+      "fabric_skin_friendliness": ["soft", "structured", "rough", "unknown"]
+    },
+    "body_type": {
+      "general_shape": ["full", "healthy", "slender", "unknown"],
+      "sex_system": ["male", "female", "unisex", "unknown"],
+      "male_shape": ["Y", "A", "B", "C", "unknown"],
+      "female_shape": ["Y", "A", "B", "C", "unknown"],
+      "bust_waist_difference_cm": ["0-6", "7-11", "12-16", "17-22", "19-24", "unknown"]
+    },
+    "silhouette": {
+      "shape": ["X", "H", "A", "T", "O", "oversize", "unknown"]
+    },
+    "pattern": {
+      "collar_family": ["shirt_collar", "tshirt_collar", "stand_collar", "none", "other"],
+      "shirt_collar": ["point_collar", "stand_collar", "round_collar", "ruffle_collar", "other"],
+      "tshirt_collar": ["crew_neck", "v_neck", "polo_collar", "square_neck", "boat_neck", "other"],
+      "sleeve_family": ["shirt_sleeve", "tshirt_sleeve", "sleeveless", "raglan", "drop_shoulder", "other"],
+      "shirt_cuff": ["double_layer_fold_cuff", "single_fold_cuff", "cuff_with_placket", "none", "other"],
+      "tshirt_cuff": ["binding_cuff", "plain_cuff", "rib_cuff", "none", "other"],
+      "front_panel": ["no_placket", "concealed_front_placket", "exposed_front_placket", "chest_placket", "other"],
+      "back_panel": ["with_yoke", "without_yoke", "with_back_pleat", "without_back_pleat", "other"],
+      "placket": ["visible_placket", "hidden_placket", "none", "other"],
+      "sleeve_piece": ["one_piece_sleeve", "two_piece_sleeve", "straight_sleeve", "curved_sleeve", "lantern_sleeve", "other"],
+      "hem": ["straight", "curved", "split", "ribbed", "other"]
+    },
+    "fabric": {
+      "base_comfort": ["cotton_like", "unknown"],
+      "sports_function": ["dri_fit", "full_cotton", "cotton_blend", "warm", "unknown"],
+      "structure": ["polyester_blend", "structured_woven", "unknown"],
+      "drape": ["modal", "lyocell", "viscose", "silk_like", "other"],
+      "lightness": ["lightweight", "medium", "heavy", "unknown"],
+      "elasticity": ["low", "medium", "high", "unknown"],
+      "wrinkle_resistance": ["low", "medium", "high", "unknown"]
+    },
+    "craft": {
+      "processes": ["pleating", "printing", "embroidery", "brushing", "binding", "tie_dye", "washing", "laser_cut", "other"]
+    },
+    "manufacturing": {
+      "piece_classes": [
+        "neckline.shirt.point", "neckline.shirt.stand", "neckline.shirt.round", "neckline.shirt.bow_tie",
+        "neckline.tshirt.round", "neckline.tshirt.v", "neckline.tshirt.polo", "neckline.tshirt.square",
+        "cuff.shirt.double_fold", "cuff.shirt.single_fold", "cuff.shirt.cuff", "cuff.tshirt.rib", "cuff.tshirt.plain",
+        "body.front.plain", "body.front.waist_dart", "body.front.waist_pleat", "body.front.shoulder_pleat", "body.back.shoulder_yoke", "body.placket",
+        "sleeve.fitted", "sleeve.loose.straight", "sleeve.loose.trumpet", "sleeve.loose.lantern_pleated"
+      ],
+      "fabric_type": ["basic_comfort", "functional_sports", "structured", "unknown"]
+    },
+    "cad_line": {
+      "line_type": ["unknown", "outer_contour", "seam_allowance", "internal_structure", "dart", "pleat", "grainline", "notch", "fold_line", "text", "auxiliary", "buttonhole", "button", "drill_hole"],
+      "edge_semantic": ["unknown", "center_front", "center_back", "shoulder", "side_seam", "neckline", "armhole", "hem", "sleeve_cap", "underarm", "cuff_edge", "placket_edge", "collar_edge", "yoke_seam", "pocket_edge"],
+      "piece_role": ["unknown", "front_body", "back_body", "sleeve", "collar", "cuff", "placket", "yoke", "pocket", "binding", "facing", "hem_band"]
+    }
+  },
+  "required_review": [
+    "sample.category",
+    "pattern.collar_family",
+    "pattern.sleeve_family",
+    "silhouette.shape",
+    "fabric",
+    "craft.processes",
+    "cad_line.line_type",
+    "cad_line.edge_semantic",
+    "cad_line.piece_role"
+  ]
+}

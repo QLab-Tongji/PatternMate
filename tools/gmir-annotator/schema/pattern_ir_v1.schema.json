@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai4manufacturing.local/schemas/pattern_ir_v1.schema.json",
+  "title": "AI4Manufacturing Pattern IR v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "case_id", "source", "pieces", "edges", "seams", "quality"],
+  "properties": {
+    "schema": { "const": "ai4m.pattern_ir.v1" },
+    "case_id": { "type": "string", "minLength": 1 },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dxf_sha256", "parser", "parser_version", "created_at"],
+      "properties": {
+        "dxf_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "parser": { "type": "string" },
+        "parser_version": { "type": "string" },
+        "created_at": { "type": "string" },
+        "taxonomy_version": { "const": "ai4m.taxonomy.v1" }
+      }
+    },
+    "pieces": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/piece" }
+    },
+    "edges": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/edge" }
+    },
+    "seams": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/seam" }
+    },
+    "annotations": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "semantic_review_id": { "type": "string" },
+        "pattern_review_id": { "type": "string" }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "errors", "warnings"],
+      "properties": {
+        "status": { "enum": ["pass", "fail", "needs_review"] },
+        "errors": { "type": "array", "items": { "$ref": "#/$defs/quality_issue" } },
+        "warnings": { "type": "array", "items": { "$ref": "#/$defs/quality_issue" } }
+      }
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "array",
+      "prefixItems": [{ "type": "number" }, { "type": "number" }],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "piece": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["piece_id", "role", "confidence", "closed_contour", "edge_ids", "source_entity_ids", "review_status"],
+      "properties": {
+        "piece_id": { "type": "string", "minLength": 1 },
+        "role": {
+          "enum": ["unknown", "front_body", "back_body", "sleeve", "collar", "cuff", "placket", "yoke", "pocket", "binding", "facing", "hem_band"]
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "closed_contour": { "type": "boolean" },
+        "grainline": { "$ref": "#/$defs/edge_ref" },
+        "notches": { "type": "array", "items": { "$ref": "#/$defs/point" } },
+        "edge_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "source_entity_ids": { "type": "array", "items": { "type": "string" } },
+        "review_status": { "enum": ["unreviewed", "approved", "rejected", "needs_repair"] },
+        "reviewer_id": { "type": "string" },
+        "reviewed_at": { "type": "string" }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["edge_id", "piece_id", "line_type", "edge_semantic", "geometry", "source_entity_ids", "review_status"],
+      "properties": {
+        "edge_id": { "type": "string", "minLength": 1 },
+        "piece_id": { "type": "string", "minLength": 1 },
+        "line_type": {
+          "enum": ["unknown", "outer_contour", "seam_allowance", "internal_structure", "dart", "pleat", "grainline", "notch", "fold_line", "text", "auxiliary", "buttonhole"]
+        },
+        "edge_semantic": {
+          "enum": ["unknown", "center_front", "center_back", "shoulder", "side_seam", "neckline", "armhole", "hem", "sleeve_cap", "underarm", "cuff_edge", "placket_edge"]
+        },
+        "geometry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "points"],
+          "properties": {
+            "type": { "enum": ["line", "polyline", "arc", "spline", "circle", "text"] },
+            "points": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/point" } }
+          }
+        },
+        "source_entity_ids": { "type": "array", "items": { "type": "string" } },
+        "review_status": { "enum": ["unreviewed", "approved", "rejected", "needs_repair"] }
+      }
+    },
+    "edge_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["edge_id"],
+      "properties": { "edge_id": { "type": "string" } }
+    },
+    "seam": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seam_id", "from_edge_id", "to_edge_id", "seam_type", "confidence", "review_status"],
+      "properties": {
+        "seam_id": { "type": "string", "minLength": 1 },
+        "from_edge_id": { "type": "string", "minLength": 1 },
+        "to_edge_id": { "type": "string", "minLength": 1 },
+        "seam_type": { "enum": ["unknown", "join", "fold", "binding", "placket", "dart", "pleat"] },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "evidence": { "type": "string" },
+        "review_status": { "enum": ["unreviewed", "approved", "rejected", "needs_repair"] }
+      }
+    },
+    "quality_issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message", "severity"],
+      "properties": {
+        "code": { "type": "string" },
+        "message": { "type": "string" },
+        "severity": { "enum": ["info", "warning", "blocking", "fatal"] },
+        "target": { "type": "string" }
+      }
+    }
+  }
+}
+

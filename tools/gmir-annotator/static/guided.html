@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>四轮制造标注 · AI4Manufacturing</title>
+    <link rel="stylesheet" href="/guided.css?v=20260721-62" />
+  </head>
+  <body class="manufacturing-mode">
+    <header class="guided-topbar">
+      <div class="brand-area">
+        <a class="brand" href="/">AI4Manufacturing</a>
+      </div>
+      <nav id="manufacturingRoundStepper" class="manufacturing-round-stepper" aria-label="制造标注四轮流程">
+        <button type="button" data-top-manufacturing-round="foundation">
+          <span class="round-number">1</span><span><strong>设计语义</strong><small>品类、风格、场景、廓形</small></span>
+        </button>
+        <button type="button" data-top-manufacturing-round="edge">
+          <span class="round-number">2</span><span><strong>裁片角色</strong><small>按品类确认前片、后片、袖片等</small></span>
+        </button>
+        <button type="button" data-top-manufacturing-round="seam">
+          <span class="round-number">3</span><span><strong>线条角色</strong><small>边界、领口、袖窿、肩线、缝份等</small></span>
+        </button>
+        <button type="button" data-top-manufacturing-round="notch">
+          <span class="round-number">4</span><span><strong>缝合刀口关系</strong><small>刀口标记吸附、边链配对与核对</small></span>
+        </button>
+      </nav>
+      <div class="topbar-actions">
+        <button id="uploadDxfButton" class="upload-dxf-button" type="button">上传 DXF</button>
+        <input id="uploadDxfInput" class="visually-hidden" type="file" accept=".dxf,application/dxf" multiple />
+        <button id="dxfUploadLogButton" class="dxf-upload-state" type="button"><i></i><span id="dxfUploadState">未选择款号</span></button>
+        <span id="saveState" class="save-state">正在连接…</span>
+        <button id="keyboardHelp" class="quiet-button" type="button">快捷键</button>
+        <div class="lang-toggle" role="group" aria-label="Language" data-i18n-ignore>
+          <button type="button" data-lang-btn="en" class="active">EN</button>
+          <button type="button" data-lang-btn="zh">中文</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="guided-layout">
+      <aside class="task-rail">
+        <div class="queue-head">
+          <label class="search-box">
+            <span>搜索</span>
+            <input id="caseSearch" type="search" placeholder="搜索 C 开头款号、名称或客户" />
+            <button id="clearCaseSearch" type="button" aria-label="清除搜索">×</button>
+          </label>
+          <div id="searchResultState" class="search-result-state">输入款号、名称或客户即可搜索全部任务</div>
+          <div class="queue-progress">
+            <div><span id="queueBatchLabel">全部任务</span><strong id="queueProgress">0 / 0</strong></div>
+            <div class="progress-track"><span id="queueProgressBar"></span></div>
+          </div>
+          <div class="batch-filters" role="group" aria-label="标注任务批次">
+            <button class="batch-filter active" data-batch="all" type="button">全部</button>
+            <button class="batch-filter" data-batch="A" type="button">任务 A</button>
+            <button class="batch-filter" data-batch="B" type="button">任务 B</button>
+          </div>
+          <div class="queue-filters" role="group" aria-label="任务筛选">
+            <button class="filter-button active" data-filter="todo" type="button">待处理</button>
+            <button class="filter-button" data-filter="issues" type="button">只看异常</button>
+            <button class="filter-button" data-filter="completed" type="button">完成池</button>
+            <button class="filter-button" data-filter="all" type="button">全部</button>
+          </div>
+        </div>
+        <div id="caseQueue" class="case-queue" aria-live="polite"></div>
+      </aside>
+
+      <section class="review-canvas">
+        <div id="canvasEmpty" class="canvas-empty">
+          <strong>从左侧选择一个任务</strong>
+          <span>系统会自动显示下一步需要确认的内容。</span>
+        </div>
+        <div id="semanticCanvas" class="semantic-canvas hidden">
+          <div class="canvas-toolbar">
+            <div>
+              <strong id="canvasCaseTitle"></strong>
+              <span id="canvasCaseMeta"></span>
+            </div>
+            <div class="zoom-actions">
+              <button id="zoomOut" type="button" aria-label="缩小">−</button>
+              <button id="zoomReset" type="button">适应</button>
+              <button id="zoomIn" type="button" aria-label="放大">＋</button>
+            </div>
+          </div>
+          <div class="photo-stage">
+            <img id="garmentImage" alt="当前样衣" />
+            <div id="missingImage" class="missing-asset hidden">该样本没有样衣图</div>
+            <div id="semanticPreviewMeta" class="semantic-preview-meta" aria-live="polite"></div>
+          </div>
+        </div>
+        <div id="manufacturingCanvas" class="manufacturing-canvas hidden">
+          <div class="canvas-toolbar dark-toolbar manufacturing-toolbar">
+            <div class="manufacturing-toolbar-head">
+              <div>
+                <strong id="dxfCaseTitle"></strong>
+                <span id="dxfCaseMeta"></span>
+              </div>
+              <div class="canvas-legend">
+                <span><i class="legend-blue"></i>已选择</span>
+                <span id="dxfActiveLayerLabel">单层视图</span>
+              </div>
+            </div>
+            <div class="manufacturing-tools">
+              <div class="dxf-compare-toggle" role="group" aria-label="DXF 对照模式">
+                <button id="dxfCompareOriginal" type="button">原始</button>
+                <button id="dxfCompareAnnotated" class="active" type="button">标注</button>
+                <button id="dxfCompareWriteback" type="button">回写</button>
+              </div>
+              <div class="dxf-view-toggle" role="group" aria-label="DXF 展示方式">
+                <button id="dxfViewAll" type="button">整体视图</button>
+                <button id="dxfViewLayer" class="active" type="button">单层视图</button>
+              </div>
+              <div id="dxfLayerPicker" class="dxf-layer-picker" aria-label="DXF 标注图层"></div>
+              <div class="dxf-selection-tools">
+                <button id="dxfBoxSelect" type="button" aria-pressed="false">框选</button>
+                <button id="dxfClearSelection" type="button" disabled>清空</button>
+                <button id="dxfUndo" type="button" disabled title="撤销上一步（Ctrl/Cmd+Z）">撤销</button>
+              </div>
+              <div class="zoom-actions">
+                <button id="dxfZoomOut" type="button" aria-label="缩小 DXF">−</button>
+                <button id="dxfZoomReset" type="button">适应</button>
+                <button id="dxfZoomIn" type="button" aria-label="放大 DXF">＋</button>
+              </div>
+            </div>
+          </div>
+          <div id="dxfPreview" class="dxf-preview" aria-label="可标注 DXF 纸样"></div>
+          <div id="dxfSelectionInfo" class="dxf-selection-info">点击线条选择 DXF 实体</div>
+          <div id="missingDxf" class="missing-asset dark-missing hidden">该样本没有 DXF 文件</div>
+        </div>
+      </section>
+
+      <aside class="decision-panel">
+        <div class="decision-head">
+          <div>
+            <span id="microStepLabel" class="eyebrow">等待任务</span>
+            <h1 id="decisionTitle">选择左侧任务</h1>
+            <p id="decisionHelp">只需处理系统提示的下一项。</p>
+          </div>
+          <span id="stepCounter" class="step-counter">—</span>
+        </div>
+        <div id="microSteps" class="micro-steps" aria-label="当前阶段步骤"></div>
+        <div id="decisionBody" class="decision-body">
+          <div class="panel-empty">尚未选择案例</div>
+        </div>
+        <footer class="decision-footer">
+          <div class="footer-secondary">
+            <button id="previousStep" type="button">上一步</button>
+            <button id="unknownAction" type="button">看不出来</button>
+            <button id="flagIssue" class="danger-text" type="button">标记问题</button>
+          </div>
+          <button id="nextStep" class="primary-action" type="button">确认并下一项 <span>Enter</span></button>
+          <button id="finishStage" class="finish-action hidden" type="button">完成本阶段</button>
+        </footer>
+      </aside>
+    </main>
+
+    <dialog id="shortcutDialog">
+      <div class="dialog-head"><strong>快捷键</strong><button id="closeShortcut" type="button">关闭</button></div>
+      <dl>
+        <div><dt>Enter</dt><dd>确认并进入下一项</dd></div>
+        <div><dt>← / →</dt><dd>上一步 / 下一步</dd></div>
+        <div><dt>F</dt><dd>标记当前样本有问题</dd></div>
+      </dl>
+    </dialog>
+
+    <dialog id="dxfUploadLogDialog" class="upload-log-dialog">
+      <div class="dialog-head"><strong>DXF 服务器上传记录</strong><button id="closeDxfUploadLog" type="button">关闭</button></div>
+      <div class="upload-log-summary"><strong id="dxfUploadLogSummary">正在读取…</strong><span>文件保存在 AutoDL 服务器案例目录，不存入 Vercel。</span></div>
+      <div id="dxfUploadLogList" class="upload-log-list"></div>
+    </dialog>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+    <script src="/i18n.js?v=1"></script>
+    <script src="/guided.js?v=20260721-62"></script>
+  </body>
+</html>
