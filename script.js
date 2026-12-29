@@ -19,7 +19,8 @@ const FIELD_STUDY_ITEMS = [
   { src: 'assets/field_study/siteD_specs.jpg', site: 'Site D · Textile Market', title: 'Functional Performance Spec Icons' },
 ];
 
-// User study participants (IDs follow the paper; demographics from the pre-study questionnaire)
+// User study participants (IDs follow User_Generated_Pattern_Overview.pdf; demographics from user_study.csv)
+// Note: user_study.csv stores age_group only (no exact numerical age was collected); P19 and P27 have no pre-study row.
 const USER_META = [
   ['01', '18–24', 'Woman', 'Relaxed · Minimal Workwear'],
   ['02', '18–24', 'Woman', 'Relaxed · A-line Denim'],
@@ -36,6 +37,7 @@ const USER_META = [
   ['16', '18–24', 'Woman', 'Regular · Fitted Comfort'],
   ['17', '18–24', 'Woman', 'Regular · Everyday Black'],
   ['18', '45–54', 'Woman', 'Relaxed · Cotton-Linen Leisure'],
+  ['19', '—', 'Man', 'Classic White Polo'],
   ['20', '18–24', 'Woman', 'Loose · Back-print Casual'],
   ['21', '35–44', 'Woman', 'Regular · Vivid Smart-Casual'],
   ['22', '18–24', 'Woman', 'Slim · Light-blue Sportswear'],
@@ -43,7 +45,7 @@ const USER_META = [
   ['24', '18–24', 'Woman', 'Loose · Light-blue Cotton'],
   ['25', '18–24', 'Man', 'Slim · Simple Minimal'],
   ['26', '—', 'Man', 'Relaxed · Blue Cotton Daily'],
-  ['27', '—', '—', 'Personalized Design'],
+  ['27', '—', 'Woman', 'Personalized Shirt Design'],
 ];
 
 const USER_PATTERN_ITEMS = USER_META.slice(0, 24).map(([pid, age, gender, style], i) => {
