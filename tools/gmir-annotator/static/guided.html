@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>四轮制造标注 · AI4Manufacturing</title>
+    <title>五层 GMIR 标注平台 · PatternMate</title>
     <link rel="stylesheet" href="/guided.css?v=20260721-62" />
   </head>
   <body class="manufacturing-mode">
@@ -11,18 +11,21 @@
       <div class="brand-area">
         <a class="brand" href="/">AI4Manufacturing</a>
       </div>
-      <nav id="manufacturingRoundStepper" class="manufacturing-round-stepper" aria-label="制造标注四轮流程">
+      <nav id="manufacturingRoundStepper" class="manufacturing-round-stepper" aria-label="GMIR 五层标注流程">
         <button type="button" data-top-manufacturing-round="foundation">
           <span class="round-number">1</span><span><strong>设计语义</strong><small>品类、风格、场景、廓形</small></span>
         </button>
+        <button type="button" data-top-manufacturing-round="foundation">
+          <span class="round-number">2</span><span><strong>部件语义</strong><small>领型、袖型、袖口等模块</small></span>
+        </button>
         <button type="button" data-top-manufacturing-round="edge">
-          <span class="round-number">2</span><span><strong>裁片角色</strong><small>按品类确认前片、后片、袖片等</small></span>
+          <span class="round-number">3</span><span><strong>裁片角色</strong><small>前片、后片、袖片等</small></span>
         </button>
         <button type="button" data-top-manufacturing-round="seam">
-          <span class="round-number">3</span><span><strong>线条角色</strong><small>边界、领口、袖窿、肩线、缝份等</small></span>
+          <span class="round-number">4</span><span><strong>线条角色</strong><small>肩线、袖窿、侧缝、下摆等</small></span>
         </button>
         <button type="button" data-top-manufacturing-round="notch">
-          <span class="round-number">4</span><span><strong>缝合刀口关系</strong><small>刀口标记吸附、边链配对与核对</small></span>
+          <span class="round-number">5</span><span><strong>刀口配对</strong><small>对位点吸附与边链核对</small></span>
         </button>
       </nav>
       <div class="topbar-actions">

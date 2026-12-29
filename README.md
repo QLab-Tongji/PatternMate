@@ -23,7 +23,7 @@ At the core of PatternMate is **GMIR**, a five-layer computable representation $
 - **Localized Line Roles ($\mathcal{L}$):** Typed boundary segments (e.g., shoulder, armhole, side seam, hem).
 - **Assembly Notches ($\mathcal{N}$):** Sewing alignment anchors preserved across adaptation and export.
 
-> Build or inspect your own GMIR annotations with our bilingual (**`EN | 中文`**) four-round annotation tool in [`tools/gmir-annotator/`](tools/gmir-annotator/).
+> Build or inspect your own GMIR annotations with our bilingual (**`EN | 中文`**) five-stage annotation tool in [`tools/gmir-annotator/`](tools/gmir-annotator/).
 
 ## <img src="docs/figures/swatch-03.svg" width="18" align="absmiddle" alt="" /> 🚀 Quick Start (Offline Geometry Demo)
 
@@ -59,7 +59,7 @@ python3 -m unittest discover -s apps/geometry-service/tests -p 'test_piece_topol
 | `apps/geometry-service/` | GMIR retrieval, composition, grading, validation & DXF export |
 | `_handoff_pack/scripts/` | Core geometry, morphing & R12 AAMA DXF routines |
 | `apps/ai-service/`, `workers/api/` | Optional LLM intent parsing & preview integrations |
-| `tools/gmir-annotator/` | Bilingual (`EN / 中文`) four-round GMIR annotation platform |
+| `tools/gmir-annotator/` | Bilingual (`EN / 中文`) five-stage GMIR annotation platform |
 | `research/` | Sanitized study app & statistical verification scripts |
 
 ## ⚖️ License

@@ -5,14 +5,22 @@
   const STORAGE_KEY = 'gmir_annotator_lang';
   const DICT = {
     // Page & topbar
+    '五层 GMIR 标注平台 · PatternMate': 'Five-Stage GMIR Annotator · PatternMate',
+    'GMIR 五层标注流程': 'Five-stage GMIR annotation workflow',
     '四轮制造标注 · AI4Manufacturing': 'Four-Round GMIR Annotation · PatternMate',
     '制造标注四轮流程': 'Four-round GMIR annotation workflow',
     '设计语义': 'Design Semantics',
     '品类、风格、场景、廓形': 'Category, style, scenario, silhouette',
-    '裁片角色': 'Pattern-Piece Roles',
+    '部件语义': 'Component Semantics',
+    '领型、袖型、袖口等模块': 'Collar, sleeve, cuff modules',
+    '裁片角色': 'Pattern Roles',
+    '前片、后片、袖片等': 'Front, back, sleeve pieces',
     '按品类确认前片、后片、袖片等': 'Confirm front, back, sleeve pieces',
     '线条角色': 'Line Roles',
+    '肩线、袖窿、侧缝、下摆等': 'Shoulder, armhole, side seam, hem',
     '边界、领口、袖窿、肩线、缝份等': 'Boundary, neckline, armhole, seam',
+    '刀口配对': 'Notch Matching',
+    '对位点吸附与边链核对': 'Alignment snap & seam check',
     '缝合刀口关系': 'Assembly Notches',
     '刀口标记吸附、边链配对与核对': 'Notch snapping, seam pairing & check',
     '上传 DXF': 'Upload DXF',
