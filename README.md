@@ -1,25 +1,27 @@
-<div align="center">
-
 # PatternMate
 
-**Beyond Simulation: Making Tacit Knowledge Computable for Manufacturing-Oriented Apparel Personalization**
+An end-to-end manufacturing-oriented garment personalization platform that translates high-level design intent into editable, AAMA-compliant 2D DXF patterns.
 
-*ACM CHI 2027*
+*Beyond Simulation: Making Tacit Knowledge Computable for Manufacturing-Oriented Apparel Personalization* (ACM CHI 2027)
 
 [![Project Page](https://img.shields.io/badge/Project%20Page-Live-2563EB?style=flat-square)](https://qlab-tongji.github.io/PatternMate/)
 [![Field Study Report](https://img.shields.io/badge/Field%20Study-PDF-0D9488?style=flat-square)](https://qlab-tongji.github.io/PatternMate/assets/docs/Field_Study_Report.pdf)
 [![Dataset](https://img.shields.io/badge/Hugging%20Face-GMIR%20Dataset-F59E0B?style=flat-square)](https://huggingface.co/)
 [![License](https://img.shields.io/badge/License-MITNC--1.0-7C3AED?style=flat-square)](LICENSE)
 
-</div>
-
 <p align="center">
   <img src="docs/figures/teaser.jpg" width="100%" alt="PatternMate Overview" />
 </p>
 
-PatternMate translates high-level apparel design intent into editable, AAMA-compliant 2D DXF patterns grounded in the **Garment Manufacturing Intermediate Representation (GMIR)** and factory-verified CAD blocks.
+## GMIR (Garment Manufacturing Intermediate Representation)
 
----
+At the core of PatternMate is **GMIR**, a five-layer computable representation $G = \langle \mathcal{D}, \mathcal{C}, \mathcal{P}, \mathcal{L}, \mathcal{N} \rangle$ that externalizes tacit pattern-making knowledge across **93 factory-verified DXF blocks** ($N=62$ knit T-shirts, $N=31$ woven shirts):
+
+- **Design Semantics ($\mathcal{D}$):** Garment category, silhouette, scenario, and fabric family.
+- **Component Types ($\mathcal{C}$):** Interchangeable structural modules and topological coupling rules.
+- **Pattern-Piece Roles ($\mathcal{P}$):** Cut-piece identities and reference dimensions.
+- **Localized Line Roles ($\mathcal{L}$):** Typed boundary segments (e.g., shoulder, armhole, side seam, hem).
+- **Assembly Notches ($\mathcal{N}$):** Sewing alignment anchors preserved across adaptation and export.
 
 ## Quick Start (Offline Geometry Demo)
 
