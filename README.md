@@ -45,22 +45,6 @@ python3 -m unittest discover -s apps/geometry-service/tests -p 'test_piece_topol
    ```sh
    cp -n .env.example .env
    ```
-   ```env
-   # Dialogue / GMIR intent-parsing LLM
-   MODEL_BASE_URL=https://api.openai.com/v1
-   MODEL_NAME=gpt-4o-mini
-   MODEL_API_KEY=your-api-key
-
-   # Optional image / surface-print generation models
-   IMAGE_MODEL_BASE_URL=
-   IMAGE_MODEL_NAME=
-   IMAGE_MODEL_API_KEY=
-
-   # Optional garment design preview model
-   DESIGN_MODEL_BASE_URL=
-   DESIGN_MODEL_NAME=
-   DESIGN_MODEL_API_KEY=
-   ```
 3. **Geometry service**:
    ```sh
    python3 -m venv apps/geometry-service/.venv
