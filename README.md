@@ -60,7 +60,7 @@ python3 -m unittest discover -s apps/geometry-service/tests -p 'test_piece_topol
 | `_handoff_pack/scripts/` | Core geometry, morphing & R12 AAMA DXF routines |
 | `apps/ai-service/`, `workers/api/` | Optional LLM intent parsing & preview integrations |
 | `tools/gmir-annotator/` | Bilingual (`EN / 中文`) five-stage GMIR annotation platform |
-| `research/` | Sanitized study app & statistical verification scripts |
+| `research/` | Statistical verification & figure scripts for Section 7 |
 
 ## ⚖️ License
 
