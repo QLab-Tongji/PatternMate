@@ -4,7 +4,7 @@ import argparse
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT/'apps/geometry-service'), str(ROOT/'_handoff_pack/scripts')]
+sys.path[:0] = [str(ROOT/'apps/geometry-service'), str(ROOT/'scripts')]
 from piece_topology import validate_closed_pieces
 from dxf_export import write_entities_dxf
 
