@@ -511,3 +511,44 @@ dialog dt { font-weight: 750; } dialog dd { margin: 0; color: var(--muted); }
   background: #111;
   color: #fff;
 }
+
+/* Fix 5-stage topbar wrapping/occlusion at 1280px */
+.guided-topbar {
+  height: auto !important;
+  min-height: 60px;
+  padding: 8px 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  flex-wrap: nowrap !important;
+  position: relative !important;
+  z-index: 20 !important;
+}
+
+.manufacturing-round-stepper {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  gap: 6px !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+}
+
+.manufacturing-round-stepper button {
+  padding: 6px 10px !important;
+  white-space: nowrap !important;
+  flex: 0 0 auto !important;
+}
+
+.manufacturing-round-stepper button small {
+  display: none !important;
+}
+
+.topbar-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+}
