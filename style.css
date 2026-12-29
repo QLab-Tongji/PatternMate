@@ -695,6 +695,26 @@ body {
   color: var(--ink);
 }
 
+/* Citation */
+.citation-lead {
+  margin: -0.75rem 0 1.15rem;
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+}
+
+.bibtex-box {
+  margin: 0;
+  padding: 1.35rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--ink);
+  overflow-x: auto;
+}
+
 /* Minimal Footer */
 .footer {
   padding: 3rem 0 3.5rem;

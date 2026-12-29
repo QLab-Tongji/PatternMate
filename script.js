@@ -129,3 +129,17 @@ document.querySelectorAll('[data-reverse-marquee]').forEach((btn) => {
     track.classList.toggle('reverse');
   });
 });
+
+// Copy BibTeX button
+document.getElementById('copy-bibtex')?.addEventListener('click', async (e) => {
+  const btn = e.currentTarget;
+  const code = document.getElementById('bibtex-code')?.textContent || '';
+  if (!code) return;
+  try {
+    await navigator.clipboard.writeText(code);
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => { btn.textContent = 'Copy BibTeX'; }, 1800);
+  } catch {
+    btn.textContent = 'Select & Copy';
+  }
+});

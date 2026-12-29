@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 
@@ -24,6 +24,7 @@
         <a href="#field-study">Field Study</a>
         <a href="#user-patterns">Generated Patterns</a>
         <a href="#parameter-transfer">Parameter Transfer</a>
+        <a href="#citation">Citation</a>
       </nav>
     </div>
   </header>
@@ -218,9 +219,9 @@
                 </span>
                 <span class="step-formula">Piece · Coupled · Local Edit</span>
               </div>
-              <h3 class="step-title">Topological Component Composition</h3>
+              <h3 class="step-title">Composition</h3>
               <p class="step-desc">
-                Retrieves, swaps, or locally edits GMIR-labeled CAD blocks under strict structural dependencies: set-in sleeves swap independently, raglan/batwing sleeves couple with bodice panels, woven plackets and yokes replace as cohesive sets, and local curve edits preserve global piece closure.
+                Retrieves, swaps, or locally edits GMIR-labeled CAD blocks while respecting topological coupling (independent set-in sleeves vs. coupled raglan/placket–yoke sets).
               </p>
             </article>
 
@@ -232,9 +233,9 @@
                 </span>
                 <span class="step-formula">s = P<sub>P</sub> / P<sub>A</sub></span>
               </div>
-              <h3 class="step-title">Landmark-Anchored Anthropometric Grading</h3>
+              <h3 class="step-title">Grading</h3>
               <p class="step-desc">
-                Derives target pattern dimensions <code>P<sub>P</sub> &approx; Net Body + E</code> from user measurements and category/fit ease tables (<code>E</code>), scaling structural landmarks against reference geometry <code>P<sub>A</sub></code>—holding armhole scale fixed (<code>s = 1</code>) on knit T-shirts while grading proportionally on woven shirts.
+                Scales structural landmarks from reference geometry <code>P<sub>A</sub></code> to personalized target dimensions <code>P<sub>P</sub> &approx; Net Body + E</code>.
               </p>
             </article>
 
@@ -246,9 +247,9 @@
                 </span>
                 <span class="step-formula">A<sub>cap</sub>(W, H<sub>cap</sub>) &approx; A<sub>f</sub> + A<sub>b</sub></span>
               </div>
-              <h3 class="step-title">Sleeve–Armhole Adaptation &amp; Notch Remapping</h3>
+              <h3 class="step-title">Sleeve–Armhole Adaptation</h3>
               <p class="step-desc">
-                Reconciles donor sleeves with updated front/back armhole perimeters (<code>A<sub>f</sub> + A<sub>b</sub></code>): knit T-shirts solve low-cap arc width/height constrained by armhole depth <code>D</code> (editing length strictly below the biceps line); woven shirts preserve cap morphology via <code>W<sub>bicep</sub> = g(A<sub>f</sub> + A<sub>b</sub>)</code> and <code>H<sub>slv</sub> = f(D<sub>f</sub>, D<sub>b</sub>)</code> while remapping alignment notches (<code>N</code>).
+                Adapts retrieved sleeves to updated front/back armhole perimeters (<code>A<sub>f</sub> + A<sub>b</sub></code>) and remaps sewing alignment notches (<code>N</code>).
               </p>
             </article>
 
@@ -260,39 +261,40 @@
                 </span>
                 <span class="step-formula">s<sub>sh</sub> = 1 / (1 &minus; &rho;)</span>
               </div>
-              <h3 class="step-title">Fabric Shrinkage Pre-Compensation</h3>
+              <h3 class="step-title">Shrinkage Compensation</h3>
               <p class="step-desc">
-                Enlarges affected dimensions uniformly by textile shrinkage coefficient <code>&rho;</code> before AAMA-compliant DXF export without altering topology (e.g., Tencel cotton <code>&rho; = 0.08</code>, cotton jersey <code>&rho; = 0.04</code>, other knit <code>&rho; = 0.025</code>, woven shirt <code>&rho; = 0</code>).
+                Uniformly pre-scales pattern dimensions by textile shrinkage coefficient <code>&rho;</code> prior to exporting editable, AAMA-compliant DXF files.
               </p>
             </article>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="worked-strip">
-          <div class="worked-head">
-            <img src="assets/mosaic/swatch-12.svg" alt="" aria-hidden="true" />
-            <span>Worked Example · 88 cm Net Bust · Slightly Relaxed Cotton-Jersey T-Shirt (Flutter Sleeves + Higher Crew Neck)</span>
+    <div class="mosaic-divider" aria-hidden="true"></div>
+
+    <!-- Citation -->
+    <section id="citation" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-label">
+              <img src="assets/mosaic/swatch-12.svg" alt="" aria-hidden="true" />
+              <span>BibTeX · ACM CHI 2027</span>
+            </div>
+            <h2 class="section-title">Citation</h2>
           </div>
-          <div class="worked-flow">
-            <div class="worked-node">
-              <span class="worked-tag">GMIR Parse</span>
-              <code>D = {knit_tshirt, regular_relaxed, cotton_jersey}</code>
-              <code>C = {high_crew, flutter_sleeve}</code>
-            </div>
-            <div class="worked-node">
-              <span class="worked-tag">01 Composition</span>
-              <span>Retrieve bodice (<code>P<sub>A</sub> = 100 cm</code>), swap flutter sleeve, raise front neck <code>+1.5 cm</code></span>
-            </div>
-            <div class="worked-node">
-              <span class="worked-tag">02 Grading</span>
-              <span>Ease <code>E = 18 cm</code> &rArr; <code>P<sub>P</sub> = 106 cm</code>, scale bodice width <code>s = 1.06</code></span>
-            </div>
-            <div class="worked-node">
-              <span class="worked-tag">03–04 Fit &amp; Shrink</span>
-              <span>Fit <code>A<sub>cap</sub> &approx; A<sub>f</sub> + A<sub>b</sub></code>, remap notches <code>N</code>, apply <code>&rho; = 0.04 &rArr; s<sub>sh</sub> = 1.042</code> &rarr; <strong>AAMA DXF</strong></span>
-            </div>
-          </div>
+          <button id="copy-bibtex" class="ctrl-btn" type="button">Copy BibTeX</button>
         </div>
+        <p class="citation-lead">
+          If you find <strong>PatternMate</strong> or <strong>GMIR</strong> useful in your research, please cite our CHI 2027 paper:
+        </p>
+        <pre class="bibtex-box"><code id="bibtex-code">@inproceedings{li2027patternmate,
+  author    = {Li, Xuechen and Yin, Ming and Xie, Xiyu and Wu, Jianuo and Liu, Jiayue and Chen, Yanzhen and Liu, Guanhong and Chen, Qing},
+  title     = {Beyond Simulation: Making Tacit Knowledge Computable for Manufacturing-Oriented Apparel Personalization},
+  booktitle = {Proceedings of the 2027 CHI Conference on Human Factors in Computing Systems (CHI '27)},
+  year      = {2027}
+}</code></pre>
       </div>
     </section>
 
@@ -314,6 +316,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
