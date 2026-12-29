@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}{{ participant['username'] }} · 研究管理{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('admin.dashboard') }}">← 返回管理首页</a>
+<section class="form-heading"><p class="eyebrow">PARTICIPANT</p><h1>{{ participant['username'] }}</h1><p><a href="{{ url_for('admin.interview', user_id=participant['id'], phase='experience') }}">打开设计体验访谈</a> · <a href="{{ url_for('admin.interview', user_id=participant['id'], phase='wear') }}">打开成衣穿着访谈</a></p></section>
+{% for response in responses %}<article class="card response-card"><div class="step-heading"><h2>{{ response.stage }}</h2><span class="status">{{ response.status }}</span></div>{% if response.sus_score is defined and response.sus_score is not none %}<p class="metric">SUS：<strong>{{ response.sus_score }}</strong> / 100</p>{% endif %}<dl>{% for key,value in response.answers.items() %}<dt>{{ key }}</dt><dd>{{ value if value is not iterable or value is string else value|join('、') }}</dd>{% endfor %}</dl><form method="post" action="{{ url_for('admin.reopen', user_id=participant['id'], stage=response.stage) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button tertiary" type="submit">重新开放此阶段</button></form></article>{% else %}<div class="empty-state">该参与者尚未提交任何数据。</div>{% endfor %}
+{% endblock %}

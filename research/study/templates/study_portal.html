@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% macro render_question(item, answers, status, number, prefix, field_errors={}) %}
+{% if item.kind == 'heading' %}
+<div class="round-heading">
+  <h3>{{ item.label }}</h3>
+  {% if item.help %}<p>{{ item.help }}</p>{% endif %}
+</div>
+{% else %}
+{% set input_id = prefix ~ '-' ~ item.name %}
+<fieldset class="question" id="field-{{ input_id }}" {% if status == 'submitted' %}disabled{% endif %}>
+  <legend><span class="question-number">{{ number }}</span>{{ item.label }}{% if item.required %}<span class="required">必填</span>{% endif %}</legend>
+  {% if item.help %}<p class="help-text">{{ item.help }}</p>{% endif %}
+  {% if field_errors.get(item.name) %}<p class="field-error">{{ field_errors[item.name] }}</p>{% endif %}
+  {% if item.kind == 'textarea' %}
+    <label class="sr-only" for="{{ input_id }}">{{ item.label }}</label>
+    <textarea id="{{ input_id }}" name="{{ item.name }}" rows="5">{{ answers.get(item.name, '') }}</textarea>
+  {% elif item.kind == 'text' %}
+    <label class="sr-only" for="{{ input_id }}">{{ item.label }}</label>
+    <input id="{{ input_id }}" name="{{ item.name }}" value="{{ answers.get(item.name, '') }}">
+  {% elif item.kind == 'checkbox' %}
+    <label class="choice"><input type="checkbox" name="{{ item.name }}" value="yes" {% if answers.get(item.name) %}checked{% endif %}><span>同意</span></label>
+  {% else %}
+    <div class="choices {{ 'scale-choices' if item.kind == 'scale' else '' }}">
+    {% for value, label in item.options %}
+      {% if item.kind == 'checkboxes' %}
+        <label class="choice"><input type="checkbox" name="{{ item.name }}" value="{{ value }}" {% if value in answers.get(item.name, []) %}checked{% endif %}><span>{{ label }}</span></label>
+      {% else %}
+        <label class="choice"><input type="radio" name="{{ item.name }}" value="{{ value }}" {% if answers.get(item.name)|string == value|string %}checked{% endif %}><span>{{ label }}</span></label>
+      {% endif %}
+    {% endfor %}
+    </div>
+  {% endif %}
+</fieldset>
+{% endif %}
+{% endmacro %}
+
+{% macro render_stage(stage_key) %}
+{% set schema = stages[stage_key] %}
+{% set answers = answers_by_stage.get(stage_key, {}) %}
+{% set status = statuses.get(stage_key, {}).get('status', 'not_started') %}
+<section class="review-section" id="{{ stage_key }}">
+  <div class="form-heading">
+    <h2>{{ schema.title }}</h2>
+    <p>{{ schema.intro }}</p>
+  </div>
+  {% if stage_key == 'post_system' %}
+  <div class="card portal-task-link">
+    <div><strong>先完成服装设计任务</strong><p>在研究人员指导下使用 PatternMate 设计 T 恤或衬衫。可以使用 think-aloud 的方法进行使用体验，有任何问题都可以提出来，我们随时解答。完成后再回到本页填写体验。</p></div>
+    <a class="button secondary" href="{{ url_for('participant.stage_form', stage='design') }}">{{ '重新查看设计任务' if 'design_finish' in event_types else '开始设计任务' }}</a>
+  </div>
+  {% endif %}
+  <form class="study-form portal-stage-form" method="post" action="{{ url_for('participant.submit_stage', stage=stage_key) }}" data-stage="{{ stage_key }}" data-local-draft novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="from_portal" value="1">
+    {% if error_stage == stage_key and errors %}<div class="notice notice-error" role="alert"><strong>请检查标出的题目。</strong></div>{% endif %}
+    <p class="save-status" role="status">{{ '已提交' if status == 'submitted' else '尚未提交；填写会先记在本机，点提交后才进入研究库' }}</p>
+    <div class="review-questions">
+      {% set ns = namespace(n=0) %}
+      {% for item in schema.fields %}
+        {% if item.kind != 'heading' %}{% set ns.n = ns.n + 1 %}{% endif %}
+        {{ render_question(item, answers, status, ns.n, stage_key, errors if error_stage == stage_key else {}) }}
+      {% endfor %}
+    </div>
+    <div class="form-actions">
+      {% if status == 'submitted' %}<p class="lock-note">本板块已提交。如需修改，请联系研究人员。</p>{% else %}<button class="button primary" type="submit">提交本板块</button>{% endif %}
+    </div>
+  </form>
+</section>
+{% endmacro %}
+
+{% macro render_interview(section_id, title, intro, questions, done) %}
+<section class="review-section" id="{{ section_id }}">
+  <div class="form-heading"><h2>{{ title }}</h2><p>{{ intro }}</p></div>
+  <div class="notice {{ 'notice-success' if done else '' }}"><strong>{{ '研究人员已完成记录' if done else '访谈由研究人员记录' }}</strong></div>
+  <div class="review-questions interview-guide">
+    {% for key, label in questions %}<div class="question"><p><span class="question-number">{{ loop.index }}</span><strong>{{ label }}</strong></p></div>{% endfor %}
+  </div>
+</section>
+{% endmacro %}
+
+{% block title %}用户研究问卷 · CHI27-AI4M{% endblock %}
+{% block content %}
+<section class="hero compact review-hero">
+  <p class="eyebrow">PARTICIPANT {{ g.user['username'] }}</p>
+  <h1>用户研究问卷</h1>
+  <p>请按研究进度分阶段完成。填写会先记在这台电脑上，刷新或误关页面不会丢；只有点击每个板块底部的提交按钮才会写入研究数据。</p>
+</section>
+
+<div class="review-layout" data-study-portal data-participant="{{ g.user['username'] }}">
+<aside class="review-progress" aria-label="问卷进度" style="--review-progress: 0%">
+  <div class="progress-summary"><strong>浏览进度</strong><span id="review-progress-percent">0%</span></div>
+  <div class="progress-axis" aria-hidden="true"><span id="review-progress-fill"></span></div>
+  <ol>
+    {% for target,label in [('consent','知情同意'),('pre','设计前'),('post_system','系统体验'),('experience_interview','设计访谈'),('contact','寄送信息'),('wear','穿着反馈'),('wear_interview','穿着访谈')] %}
+    <li><a href="#{{ target }}" data-progress-target="{{ target }}" {% if loop.first %}aria-current="step"{% endif %}><span>{{ loop.index }}</span>{{ label }}</a></li>
+    {% endfor %}
+  </ol>
+</aside>
+
+<div class="review-form">
+  {{ render_stage('consent') }}
+  {{ render_stage('pre') }}
+  {{ render_stage('post_system') }}
+  {{ render_interview('experience_interview', '第一阶段：设计体验访谈', '问卷已问过期待和功能建议。访谈请谈具体经历：怎么买衣、怎么跟系统说话、哪个决定自己做主。', experience_interview_questions, 'experience' in interview_phases) }}
+
+  <section class="review-section" id="contact">
+    <div class="form-heading"><h2>制作与寄送信息</h2><p>这些信息仅用于制作沟通和寄送，不会进入研究问卷导出。</p></div>
+    <form class="card contact-form portal-contact-form" method="post" action="{{ url_for('participant.contact') }}" data-stage="contact" data-local-draft novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="from_portal" value="1">
+      {% if error_stage == 'contact' and errors %}<div class="notice notice-error" role="alert"><strong>请检查标出的题目。</strong></div>{% endif %}
+      <p class="save-status" role="status">填写会先记在本机，点提交后才进入寄送信息库。</p>
+      {% for name, label in [('recipient','收件人'),('phone','联系电话'),('address','完整邮寄地址')] %}
+      <div class="field"><label for="portal-{{ name }}">{{ label }}</label>{% if name == 'address' %}<textarea id="portal-{{ name }}" name="{{ name }}" rows="4" required>{{ contact.get(name,'') }}</textarea>{% else %}<input id="portal-{{ name }}" name="{{ name }}" value="{{ contact.get(name,'') }}" required>{% endif %}{% if error_stage == 'contact' and errors.get(name) %}<p class="field-error">{{ errors[name] }}</p>{% endif %}</div>
+      {% endfor %}
+      <button class="button primary" type="submit">提交寄送信息</button>
+    </form>
+  </section>
+
+  <div class="phase-divider" role="separator"><span>第二阶段 · 成衣制作完成并实际穿着后</span></div>
+  {{ render_stage('wear') }}
+  {{ render_interview('wear_interview', '第二阶段：成衣穿着访谈', '穿着问卷已分别打过分。访谈请谈问卷不好勾选的事：拿到真衣、具体场景、两轮怎么改、做成之后的想法。', wear_interview_questions, 'wear' in interview_phases) }}
+</div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='review.js') }}" defer></script>
+<script src="{{ url_for('static', filename='local_draft.js') }}" defer></script>
+{% endblock %}

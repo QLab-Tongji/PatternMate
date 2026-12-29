@@ -1,0 +1,43 @@
+{
+  "user_records": 26,
+  "pre": 25,
+  "post": 25,
+  "paired_by_id": 24,
+  "SUS_mean": 76.2,
+  "SUS_sample_SD": 17.52,
+  "expert_rows_by_set": {
+    "patternmate_six_dimension": 1863,
+    "d2g_auxiliary_four_dimension": 323,
+    "shared_dimension_comparison": 324
+  },
+  "experts": 3,
+  "cases": 27,
+  "dimensions": {
+    "d1": 4.72,
+    "d2": 4.94,
+    "d3": 5.03,
+    "d4": 4.8,
+    "d5": 5.57,
+    "d6": 4.57
+  },
+  "weighted_mean": 4.95,
+  "wearers": 5,
+  "wear_means_round_1_and_2": {
+    "body_fit": [
+      2.8,
+      5.8
+    ],
+    "comfort": [
+      4.2,
+      5.8
+    ],
+    "design_fidelity": [
+      4.6,
+      5.4
+    ],
+    "daily_wear_intention": [
+      3.0,
+      5.6
+    ]
+  }
+}

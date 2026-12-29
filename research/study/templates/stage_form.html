@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}{{ schema.title }} · CHI27-AI4M{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('participant.dashboard') }}">← 返回研究进度</a>
+<section class="form-heading">
+  <p class="eyebrow">{{ g.user['username'] }} · {{ '已提交' if status == 'submitted' else '尚未提交' }}</p>
+  <h1>{{ schema.title }}</h1>
+  <p>{{ schema.intro }}</p>
+  <p class="save-status" role="status">{{ '已提交' if status == 'submitted' else '尚未提交；填写会先记在本机，点提交后才进入研究库' }}</p>
+</section>
+{% if errors %}<div class="notice notice-error" role="alert"><strong>请检查标出的题目。</strong></div>{% endif %}
+<div data-participant="{{ g.user['username'] }}">
+<form class="study-form" method="post" action="{{ url_for('participant.submit_stage', stage=stage) }}" data-stage="{{ stage }}" data-local-draft novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% set ns = namespace(n=0) %}
+  {% for item in schema.fields %}
+  {% if item.kind == 'heading' %}
+  <div class="round-heading">
+    <h3>{{ item.label }}</h3>
+    {% if item.help %}<p>{{ item.help }}</p>{% endif %}
+  </div>
+  {% else %}
+  {% set ns.n = ns.n + 1 %}
+  <fieldset class="question" id="field-{{ item.name }}" {% if status == 'submitted' %}disabled{% endif %}>
+    <legend><span class="question-number">{{ ns.n }}</span>{{ item.label }}{% if item.required %}<span class="required">必填</span>{% endif %}</legend>
+    {% if item.help %}<p class="help-text">{{ item.help }}</p>{% endif %}
+    {% if errors.get(item.name) %}<p class="field-error">{{ errors[item.name] }}</p>{% endif %}
+    {% if item.kind == 'textarea' %}
+      <label class="sr-only" for="{{ item.name }}">{{ item.label }}</label>
+      <textarea id="{{ item.name }}" name="{{ item.name }}" rows="5">{{ answers.get(item.name, '') }}</textarea>
+    {% elif item.kind == 'text' %}
+      <label class="sr-only" for="{{ item.name }}">{{ item.label }}</label>
+      <input id="{{ item.name }}" name="{{ item.name }}" value="{{ answers.get(item.name, '') }}">
+    {% elif item.kind == 'checkbox' %}
+      <label class="choice"><input type="checkbox" name="{{ item.name }}" value="yes" {% if answers.get(item.name) %}checked{% endif %}><span>同意</span></label>
+    {% else %}
+      <div class="choices {{ 'scale-choices' if item.kind == 'scale' else '' }}">
+      {% for value, label in item.options %}
+        {% if item.kind == 'checkboxes' %}
+          <label class="choice"><input type="checkbox" name="{{ item.name }}" value="{{ value }}" {% if value in answers.get(item.name, []) %}checked{% endif %}><span>{{ label }}</span></label>
+        {% else %}
+          <label class="choice"><input type="radio" name="{{ item.name }}" value="{{ value }}" {% if answers.get(item.name)|string == value|string %}checked{% endif %}><span>{{ label }}</span></label>
+        {% endif %}
+      {% endfor %}
+      </div>
+    {% endif %}
+  </fieldset>
+  {% endif %}
+  {% endfor %}
+  <div class="form-actions">
+    {% if status == 'submitted' %}<p class="lock-note">本板块已提交。如需修改，请联系研究人员。</p>{% else %}<button class="button primary" type="submit">提交本板块</button>{% endif %}
+  </div>
+</form>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='local_draft.js') }}" defer></script>{% endblock %}

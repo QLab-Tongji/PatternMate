@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}{{ participant['username'] }} {{ interview_schema.title }} · CHI27-AI4M{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('admin.dashboard') }}">← 返回管理首页</a>
+<section class="form-heading"><p class="eyebrow">约25分钟 · {{ participant['username'] }}</p><h1>{{ interview_schema.title }}</h1><p>{{ interview_schema.intro }} 先提醒参与者没有标准答案，并确认录音授权。</p></section>
+<form class="study-form" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% for key,label in questions %}<fieldset class="question"><legend><span class="question-number">{{ loop.index }}</span>{{ label }}</legend><label class="sr-only" for="{{ key }}">{{ label }}</label><textarea id="{{ key }}" name="{{ key }}" rows="4">{{ answers.get(key,'') }}</textarea></fieldset>{% endfor %}
+  <fieldset class="question"><legend>访谈总结与关键发现</legend><label class="sr-only" for="summary">访谈总结</label><textarea id="summary" name="summary" rows="7">{{ answers.get('summary','') }}</textarea></fieldset>
+  <div class="form-actions"><button class="button primary" type="submit">保存访谈记录</button></div>
+</form>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}研究管理 · CHI27-AI4M{% endblock %}
+{% block content %}
+<section class="hero compact"><p class="eyebrow">RESEARCH CONSOLE</p><h1>研究管理</h1><p>查看参与者阶段进度、记录访谈，并导出相互隔离的数据文件。</p></section>
+<div class="export-bar card">
+  <div><h2>数据导出</h2><p>联系信息不会进入研究回答导出。</p></div>
+  <div class="button-row"><a class="button secondary" href="{{ url_for('admin.export_responses') }}">研究回答 CSV</a><a class="button secondary" href="{{ url_for('admin.export_events') }}">事件日志 CSV</a><a class="button secondary" href="{{ url_for('admin.export_contacts') }}">联系信息 CSV</a><a class="button secondary" href="{{ url_for('admin.export_backup') }}">匿名备份 JSON</a></div>
+</div>
+<div class="table-wrap"><table><thead><tr><th>参与者</th><th>已提交阶段</th><th>最近更新</th><th>操作</th></tr></thead><tbody>
+{% for person in participants %}<tr><td><strong>{{ person['username'] }}</strong></td><td>{{ person['submitted_count'] or 0 }} / {{ stage_count }}</td><td>{{ person['last_update'] or '尚未开始' }}</td><td><a href="{{ url_for('admin.participant_detail', user_id=person['id']) }}">查看回答</a> · <a href="{{ url_for('admin.interview', user_id=person['id'], phase='experience') }}">设计访谈</a> · <a href="{{ url_for('admin.interview', user_id=person['id'], phase='wear') }}">穿着访谈</a></td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
