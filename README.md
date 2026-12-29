@@ -1,6 +1,6 @@
 # <img src="docs/figures/logo_mosaic.svg" width="28" align="absmiddle" alt="" /> PatternMate
 
-An end-to-end manufacturing-oriented garment personalization platform that translates high-level design intent into editable, AAMA-compliant 2D DXF patterns.
+An end-to-end manufacturing-oriented garment personalization platform that translates high-level design intent into manufacturing-feasible, editable 2D DXF patterns.
 
 *Beyond Simulation: Making Tacit Knowledge Computable for Manufacturing-Oriented Apparel Personalization* (ACM CHI 2027)
 
