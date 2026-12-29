@@ -37,15 +37,37 @@ python3 -m unittest discover -s apps/geometry-service/tests -p 'test_piece_topol
 
 ## <img src="docs/figures/swatch-05.svg" width="18" align="absmiddle" alt="" /> 🛠️ Full Setup
 
-1. **Runtime dataset**: Download [`Primavvvvv/PatternMate-GMIR`](https://huggingface.co/datasets/Primavvvvv/PatternMate-GMIR) (`data/ir/` and `data/seed/dxf/`) from Hugging Face and place `data/` at the repository root.
-2. **Geometry service**:
+1. **Runtime dataset & garment reference images**: Download [`Primavvvvv/PatternMate-GMIR`](https://huggingface.co/datasets/Primavvvvv/PatternMate-GMIR) from Hugging Face:
+   - Place `data/` (`data/ir/` and `data/seed/dxf/`) at the repository root.
+   - Unzip `reference_images_v2.zip` at the repository root so cover photos live under `public/reference-images/v2/`.
+2. **Configure LLM / Model APIs (optional for conversational intent parsing & image previews)**:
+   Copy `.env.example` to `.env` and fill in your OpenAI-compatible endpoints and keys (do **not** commit `.env` or expose keys in `VITE_*` variables):
    ```sh
    cp -n .env.example .env
+   ```
+   ```env
+   # Dialogue / GMIR intent-parsing LLM
+   MODEL_BASE_URL=https://api.openai.com/v1
+   MODEL_NAME=gpt-4o-mini
+   MODEL_API_KEY=your-api-key
+
+   # Optional image / surface-print generation models
+   IMAGE_MODEL_BASE_URL=
+   IMAGE_MODEL_NAME=
+   IMAGE_MODEL_API_KEY=
+
+   # Optional garment design preview model
+   DESIGN_MODEL_BASE_URL=
+   DESIGN_MODEL_NAME=
+   DESIGN_MODEL_API_KEY=
+   ```
+3. **Geometry service**:
+   ```sh
    python3 -m venv apps/geometry-service/.venv
    apps/geometry-service/.venv/bin/python -m pip install -r apps/geometry-service/requirements-dev.txt
    bash scripts/run-geometry.sh
    ```
-3. **Frontend** (Node 22, pnpm 11):
+4. **Frontend** (Node 22, pnpm 11):
    ```sh
    pnpm install --frozen-lockfile && pnpm run build
    pnpm exec vite --host 127.0.0.1
