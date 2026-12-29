@@ -19,10 +19,40 @@ const FIELD_STUDY_ITEMS = [
   { src: 'assets/field_study/siteD_specs.jpg', site: 'Site D · Textile Market', title: 'Functional Performance Spec Icons' },
 ];
 
-const USER_PATTERN_ITEMS = Array.from({ length: 24 }, (_, i) => {
+// User study participants (IDs follow the paper; demographics from the pre-study questionnaire)
+const USER_META = [
+  ['01', '18–24', 'Woman', 'Relaxed · Minimal Workwear'],
+  ['02', '18–24', 'Woman', 'Relaxed · A-line Denim'],
+  ['03', '18–24', 'Man', 'Fitted · Earth-tone Minimal'],
+  ['04', '18–24', 'Woman', 'Fitted · Ruffle-sleeve V-neck'],
+  ['05', '18–24', 'Woman', 'Relaxed · Loose V-neck'],
+  ['06', '45–54', 'Woman', 'Close · Formal Shirt'],
+  ['07', '45–54', 'Man', 'Regular · Breathable Gray Tee'],
+  ['08', '55+', 'Woman', 'Close · Soft Pink Tee'],
+  ['12', '45–54', 'Woman', 'Close · Polished Workwear'],
+  ['13', '55+', 'Man', 'Regular · Bright Casual'],
+  ['14', '55+', 'Woman', 'Close · Ethnic Folk Style'],
+  ['15', '55+', 'Man', 'Regular · Structured Comfort'],
+  ['16', '18–24', 'Woman', 'Regular · Fitted Comfort'],
+  ['17', '18–24', 'Woman', 'Regular · Everyday Black'],
+  ['18', '45–54', 'Woman', 'Relaxed · Cotton-Linen Leisure'],
+  ['20', '18–24', 'Woman', 'Loose · Back-print Casual'],
+  ['21', '35–44', 'Woman', 'Regular · Vivid Smart-Casual'],
+  ['22', '18–24', 'Woman', 'Slim · Light-blue Sportswear'],
+  ['23', '18–24', 'Woman', 'Fitted · Refined Bright Print'],
+  ['24', '18–24', 'Woman', 'Loose · Light-blue Cotton'],
+  ['25', '18–24', 'Man', 'Slim · Simple Minimal'],
+  ['26', '—', 'Man', 'Relaxed · Blue Cotton Daily'],
+  ['27', '—', '—', 'Personalized Design'],
+];
+
+const USER_PATTERN_ITEMS = USER_META.slice(0, 24).map(([pid, age, gender, style], i) => {
   const num = String(i + 1).padStart(2, '0');
+  const demo = [age, gender].filter((v) => v && v !== '—').join(' · ');
   return {
-    id: `Case ${num}`,
+    id: `User ${pid}`,
+    demo,
+    style,
     garment: `assets/user_patterns/garment_${num}.jpg`,
     dxf: `assets/user_patterns/dxf_${num}.jpg`,
     swatch: SWATCHES[i % SWATCHES.length],
@@ -162,11 +192,12 @@ function buildPatternCard(item) {
       <span class="pattern-id">
         <img class="swatch" src="${item.swatch}" alt="" aria-hidden="true" />
         <span>${item.id}</span>
+        ${item.demo ? `<span class="pattern-demo">${item.demo}</span>` : ''}
       </span>
-      <span class="pattern-tag">Editable AAMA 2D DXF</span>
+      <span class="pattern-tag">${item.style}</span>
     </div>
   `;
-  card.addEventListener('click', () => openLightbox(item.dxf, `${item.id} — Generated Editable 2D DXF Pattern`));
+  card.addEventListener('click', () => openLightbox(item.dxf, `${item.id}${item.demo ? ' (' + item.demo + ')' : ''} — ${item.style} · Generated Editable 2D DXF Pattern`));
   return card;
 }
 

@@ -585,10 +585,23 @@ body {
   height: 16px;
 }
 
-.pattern-tag {
+.pattern-demo {
   font-family: var(--font-mono);
   font-size: 0.72rem;
+  font-weight: 500;
   color: var(--ink-faint);
+  margin-left: 0.15rem;
+}
+
+.pattern-tag {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.18rem 0.65rem;
 }
 
 /* Rule-Based Parameter Transfer */
