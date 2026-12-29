@@ -7,13 +7,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body>
 
-  <!-- Minimal Top Navigation with Animated Pixel-Mosaic Background -->
+  <!-- Minimal Frosted-Glass Top Navigation + Scroll Progress Hairline -->
   <header class="topbar" id="topbar">
-    <canvas id="topbar-mosaic" class="topbar-mosaic" aria-hidden="true"></canvas>
     <div class="topbar-inner">
       <a href="#top" class="brand">
         <img class="brand-mosaic" src="assets/mosaic/swatch-01.svg" alt="" aria-hidden="true" />
@@ -28,12 +27,14 @@
         <a href="#citation">Citation</a>
       </nav>
     </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="top">
 
     <!-- Hero & Teaser -->
     <section class="hero">
+      <div class="hero-cad-backdrop" aria-hidden="true"></div>
       <div class="container">
         <div class="venue-tag">
           <img src="assets/mosaic/swatch-02.svg" alt="" aria-hidden="true" />
@@ -312,6 +313,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

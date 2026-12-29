@@ -29,143 +29,82 @@ const USER_PATTERN_ITEMS = Array.from({ length: 24 }, (_, i) => {
   };
 });
 
-// Populate subtle mosaic dividers
+// Populate subtle mosaic dividers with wave stagger index
 document.querySelectorAll('.mosaic-divider').forEach((el) => {
-  SWATCHES.forEach((src) => {
+  SWATCHES.forEach((src, idx) => {
     const img = document.createElement('img');
     img.src = src;
     img.alt = '';
+    img.style.setProperty('--i', idx);
     img.setAttribute('aria-hidden', 'true');
     el.appendChild(img);
   });
 });
 
-// Animated Light-Yellow Pixel-Mosaic Topbar Canvas
-(function initTopbarMosaic() {
-  const canvas = document.getElementById('topbar-mosaic');
-  const topbar = document.getElementById('topbar');
-  if (!canvas || !topbar) return;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+// Scroll Progress Hairline + Active Nav Highlight
+(function initTopbarPolish() {
+  const bar = document.getElementById('scroll-progress');
+  const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  const sections = navAnchors
+    .map((a) => ({ link: a, el: document.querySelector(a.getAttribute('href')) }))
+    .filter((item) => item.el);
 
-  // Match PatternMate's 2x2 brand mosaic scale (10px square tiles + 1.5px crisp grid gap)
-  const TILE = 10;
-  const GAP = 2;
-  const STEP = TILE + GAP;
-  // Native warm-yellow / butter / saffron / champagne RGB palette
-  const PALETTE = [
-    [243, 193, 62],   // #F3C13E signature saffron gold
-    [250, 214, 98],   // #FAD662 warm butter yellow
-    [253, 232, 148],  // #FDE894 soft lemon cream
-    [196, 193, 124],  // #C4C17C signature olive champagne
-    [255, 246, 196],  // #FFF6C4 luminous pale gold
-  ];
+  function onScroll() {
+    const doc = document.documentElement;
+    const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+    const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+    if (bar) bar.style.width = `${pct.toFixed(2)}%`;
 
-  let width = 0;
-  let height = 0;
-  let cols = 0;
-  let rows = 0;
-  let dpr = 1;
-  let cells = [];
-  let pointer = { x: -999, y: -999, active: false };
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function hash2d(c, r) {
-    const n = Math.sin(c * 127.1 + r * 311.7) * 43758.5453123;
-    return n - Math.floor(n);
+    const trigger = window.scrollY + 180;
+    let current = null;
+    for (const item of sections) {
+      if (item.el.offsetTop <= trigger) current = item;
+    }
+    navAnchors.forEach((a) => a.classList.toggle('active', current?.link === a));
   }
 
-  function resize() {
-    const rect = topbar.getBoundingClientRect();
-    width = Math.max(1, Math.ceil(rect.width));
-    height = Math.max(1, Math.ceil(rect.height));
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  onScroll();
+})();
 
-    cols = Math.ceil(width / STEP) + 1;
-    rows = Math.ceil(height / STEP) + 1;
-    cells = [];
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const s1 = hash2d(c, r);
-        const s2 = hash2d(c + 19, r + 47);
-        cells.push({
-          c,
-          r,
-          x: c * STEP,
-          y: r * STEP,
-          phase: s1 * Math.PI * 2,
-          speed: 0.9 + s2 * 1.35,
-          color: PALETTE[Math.floor(s1 * PALETTE.length) % PALETTE.length],
-          checker: (c + r) % 2 === 0,
+// Scroll-Triggered Reveal Choreography & Interactive Card Spotlight
+(function initRevealAndSpotlight() {
+  const targets = document.querySelectorAll(
+    '.teaser-frame, .section-head, .abstract-body, .video-wrap, .transfer-figure, .step-card, .bibtex-box'
+  );
+  targets.forEach((el, idx) => {
+    el.classList.add('reveal');
+    if (el.classList.contains('step-card')) {
+      const siblingIndex = Array.from(el.parentElement.children).indexOf(el);
+      el.style.setProperty('--delay', `${siblingIndex * 70}ms`);
+    }
+  });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
         });
-      }
-    }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    targets.forEach((el) => io.observe(el));
+  } else {
+    targets.forEach((el) => el.classList.add('in-view'));
   }
 
-  function render(now) {
-    const t = (now || 0) * 0.0014;
-    ctx.clearRect(0, 0, width, height);
-
-    // Subtle warm-ivory base gradient across the full bar
-    const grad = ctx.createLinearGradient(0, 0, width, 0);
-    grad.addColorStop(0, 'rgba(255, 252, 236, 0.95)');
-    grad.addColorStop(0.5, 'rgba(255, 245, 200, 0.92)');
-    grad.addColorStop(1, 'rgba(249, 245, 212, 0.95)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, width, height);
-
-    for (let i = 0; i < cells.length; i++) {
-      const cell = cells[i];
-      // Travelling diagonal mosaic wave + per-tile gentle breathing
-      const wave = 0.5 + 0.5 * Math.sin(t * 1.4 - cell.c * 0.16 + cell.r * 0.65);
-      const pulse = 0.5 + 0.5 * Math.sin(t * cell.speed + cell.phase);
-      let energy = 0.35 * wave + 0.65 * pulse;
-
-      // Interactive cursor shimmer ripple
-      if (pointer.active) {
-        const dx = cell.x + TILE * 0.5 - pointer.x;
-        const dy = cell.y + TILE * 0.5 - pointer.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 110) {
-          energy = Math.min(1, energy + (1 - dist / 110) * 0.55);
-        }
-      }
-
-      // Alternating mosaic cadence so individual squares stay crisp & distinct
-      const baseAlpha = cell.checker ? 0.12 : 0.04;
-      const alpha = baseAlpha + Math.pow(energy, 1.45) * (cell.checker ? 0.44 : 0.30);
-      const [cr, cg, cb] = cell.color;
-      ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${alpha.toFixed(3)})`;
-      ctx.fillRect(cell.x, cell.y, TILE, TILE);
-    }
-
-    if (!reduceMotion && !document.hidden) {
-      requestAnimationFrame(render);
-    }
-  }
-
-  topbar.addEventListener('mousemove', (e) => {
-    const rect = topbar.getBoundingClientRect();
-    pointer.x = e.clientX - rect.left;
-    pointer.y = e.clientY - rect.top;
-    pointer.active = true;
+  document.querySelectorAll('.step-card').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
   });
-  topbar.addEventListener('mouseleave', () => {
-    pointer.active = false;
-  });
-  window.addEventListener('resize', () => {
-    resize();
-    if (reduceMotion) render(0);
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && !reduceMotion) requestAnimationFrame(render);
-  });
-
-  resize();
-  requestAnimationFrame(render);
 })();
 
 // Lightbox
