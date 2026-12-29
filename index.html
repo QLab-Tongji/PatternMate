@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
 
@@ -194,7 +194,6 @@
             </div>
             <h2 class="section-title">Rule-Based Parameter Transfer</h2>
           </div>
-          <div class="transfer-pill">Auto-rollback on topological constraint violation</div>
         </div>
 
         <div class="transfer-grid">
@@ -217,9 +216,8 @@
                   <img src="assets/mosaic/swatch-08.svg" alt="" aria-hidden="true" />
                   <span>STAGE 01</span>
                 </span>
-                <span class="step-formula">Piece · Coupled · Local Edit</span>
+                <h3 class="step-title">Composition</h3>
               </div>
-              <h3 class="step-title">Composition</h3>
               <p class="step-desc">
                 Retrieves, swaps, or locally edits GMIR-labeled CAD blocks while respecting topological coupling (independent set-in sleeves vs. coupled raglan/placket–yoke sets).
               </p>
@@ -231,9 +229,8 @@
                   <img src="assets/mosaic/swatch-09.svg" alt="" aria-hidden="true" />
                   <span>STAGE 02</span>
                 </span>
-                <span class="step-formula">s = P<sub>P</sub> / P<sub>A</sub></span>
+                <h3 class="step-title">Grading</h3>
               </div>
-              <h3 class="step-title">Grading</h3>
               <p class="step-desc">
                 Scales structural landmarks from reference geometry <code>P<sub>A</sub></code> to personalized target dimensions <code>P<sub>P</sub> &approx; Net Body + E</code>.
               </p>
@@ -245,9 +242,8 @@
                   <img src="assets/mosaic/swatch-10.svg" alt="" aria-hidden="true" />
                   <span>STAGE 03</span>
                 </span>
-                <span class="step-formula">A<sub>cap</sub>(W, H<sub>cap</sub>) &approx; A<sub>f</sub> + A<sub>b</sub></span>
+                <h3 class="step-title">Sleeve–Armhole Adaptation</h3>
               </div>
-              <h3 class="step-title">Sleeve–Armhole Adaptation</h3>
               <p class="step-desc">
                 Adapts retrieved sleeves to updated front/back armhole perimeters (<code>A<sub>f</sub> + A<sub>b</sub></code>) and remaps sewing alignment notches (<code>N</code>).
               </p>
@@ -259,9 +255,8 @@
                   <img src="assets/mosaic/swatch-11.svg" alt="" aria-hidden="true" />
                   <span>STAGE 04</span>
                 </span>
-                <span class="step-formula">s<sub>sh</sub> = 1 / (1 &minus; &rho;)</span>
+                <h3 class="step-title">Shrinkage Compensation</h3>
               </div>
-              <h3 class="step-title">Shrinkage Compensation</h3>
               <p class="step-desc">
                 Uniformly pre-scales pattern dimensions by textile shrinkage coefficient <code>&rho;</code> prior to exporting editable, AAMA-compliant DXF files.
               </p>
