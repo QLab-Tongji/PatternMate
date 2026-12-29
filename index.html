@@ -23,6 +23,7 @@
         <a href="#video">Video</a>
         <a href="#field-study">Field Study</a>
         <a href="#user-patterns">Generated Patterns</a>
+        <a href="#parameter-transfer">Parameter Transfer</a>
       </nav>
     </div>
   </header>
@@ -42,14 +43,18 @@
         </h1>
 
         <div class="authors">
-          <span>Xuechen Li<sup>1</sup></span>
-          <span>Ming Yin<sup>2</sup></span>
-          <span>Xiyu Xie<sup>1</sup></span>
-          <span>Jianuo Wu<sup>3</sup></span>
-          <span>Jiayue Liu<sup>1</sup></span>
-          <span>Yanzhen Chen<sup>1</sup></span>
-          <span>Guanhong Liu<sup>1†</sup></span>
-          <span>Qing Chen<sup>1†</sup></span>
+          <div class="authors-row">
+            <span>Xuechen Li<sup>1</sup></span>
+            <span>Ming Yin<sup>2</sup></span>
+            <span>Xiyu Xie<sup>1</sup></span>
+            <span>Jianuo Wu<sup>3</sup></span>
+            <span>Jiayue Liu<sup>1</sup></span>
+            <span>Yanzhen Chen<sup>1</sup></span>
+          </div>
+          <div class="authors-row">
+            <span>Guanhong Liu<sup>1†</sup></span>
+            <span>Qing Chen<sup>1†</sup></span>
+          </div>
         </div>
 
         <div class="affiliations">
@@ -172,6 +177,122 @@
 
       <div class="marquee-viewport">
         <div id="pattern-marquee" class="marquee-track reverse" style="--duration: 85s;"></div>
+      </div>
+    </section>
+
+    <div class="mosaic-divider" aria-hidden="true"></div>
+
+    <!-- Rule-Based Parameter Transfer -->
+    <section id="parameter-transfer" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-label">
+              <img src="assets/mosaic/swatch-07.svg" alt="" aria-hidden="true" />
+              <span>Deterministic Geometry Engine · GMIR</span>
+            </div>
+            <h2 class="section-title">Rule-Based Parameter Transfer</h2>
+          </div>
+          <div class="transfer-pill">Auto-rollback on topological constraint violation</div>
+        </div>
+
+        <div class="transfer-grid">
+          <figure class="transfer-figure">
+            <img
+              src="assets/figures/parameter_transfer.jpg"
+              alt="Four-stage rule-based parameter transfer pipeline for knit T-shirts and woven shirts"
+              data-zoom
+              data-caption="Four-stage deterministic parameter transfer across knit T-shirts and woven shirts: (1) Composition, (2) Grading, (3) Sleeve–Armhole Adaptation, and (4) Shrinkage Compensation."
+            />
+            <figcaption class="transfer-figcap">
+              Click diagram to inspect full resolution · Category-specific operator pipelines for knit T-shirts (<code>N = 62</code>) and woven shirts (<code>N = 31</code>).
+            </figcaption>
+          </figure>
+
+          <div class="transfer-steps">
+            <article class="step-card">
+              <div class="step-head">
+                <span class="step-badge">
+                  <img src="assets/mosaic/swatch-08.svg" alt="" aria-hidden="true" />
+                  <span>STAGE 01</span>
+                </span>
+                <span class="step-formula">Piece · Coupled · Local Edit</span>
+              </div>
+              <h3 class="step-title">Topological Component Composition</h3>
+              <p class="step-desc">
+                Retrieves, swaps, or locally edits GMIR-labeled CAD blocks under strict structural dependencies: set-in sleeves swap independently, raglan/batwing sleeves couple with bodice panels, woven plackets and yokes replace as cohesive sets, and local curve edits preserve global piece closure.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-head">
+                <span class="step-badge">
+                  <img src="assets/mosaic/swatch-09.svg" alt="" aria-hidden="true" />
+                  <span>STAGE 02</span>
+                </span>
+                <span class="step-formula">s = P<sub>P</sub> / P<sub>A</sub></span>
+              </div>
+              <h3 class="step-title">Landmark-Anchored Anthropometric Grading</h3>
+              <p class="step-desc">
+                Derives target pattern dimensions <code>P<sub>P</sub> &approx; Net Body + E</code> from user measurements and category/fit ease tables (<code>E</code>), scaling structural landmarks against reference geometry <code>P<sub>A</sub></code>—holding armhole scale fixed (<code>s = 1</code>) on knit T-shirts while grading proportionally on woven shirts.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-head">
+                <span class="step-badge">
+                  <img src="assets/mosaic/swatch-10.svg" alt="" aria-hidden="true" />
+                  <span>STAGE 03</span>
+                </span>
+                <span class="step-formula">A<sub>cap</sub>(W, H<sub>cap</sub>) &approx; A<sub>f</sub> + A<sub>b</sub></span>
+              </div>
+              <h3 class="step-title">Sleeve–Armhole Adaptation &amp; Notch Remapping</h3>
+              <p class="step-desc">
+                Reconciles donor sleeves with updated front/back armhole perimeters (<code>A<sub>f</sub> + A<sub>b</sub></code>): knit T-shirts solve low-cap arc width/height constrained by armhole depth <code>D</code> (editing length strictly below the biceps line); woven shirts preserve cap morphology via <code>W<sub>bicep</sub> = g(A<sub>f</sub> + A<sub>b</sub>)</code> and <code>H<sub>slv</sub> = f(D<sub>f</sub>, D<sub>b</sub>)</code> while remapping alignment notches (<code>N</code>).
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-head">
+                <span class="step-badge">
+                  <img src="assets/mosaic/swatch-11.svg" alt="" aria-hidden="true" />
+                  <span>STAGE 04</span>
+                </span>
+                <span class="step-formula">s<sub>sh</sub> = 1 / (1 &minus; &rho;)</span>
+              </div>
+              <h3 class="step-title">Fabric Shrinkage Pre-Compensation</h3>
+              <p class="step-desc">
+                Enlarges affected dimensions uniformly by textile shrinkage coefficient <code>&rho;</code> before AAMA-compliant DXF export without altering topology (e.g., Tencel cotton <code>&rho; = 0.08</code>, cotton jersey <code>&rho; = 0.04</code>, other knit <code>&rho; = 0.025</code>, woven shirt <code>&rho; = 0</code>).
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div class="worked-strip">
+          <div class="worked-head">
+            <img src="assets/mosaic/swatch-12.svg" alt="" aria-hidden="true" />
+            <span>Worked Example · 88 cm Net Bust · Slightly Relaxed Cotton-Jersey T-Shirt (Flutter Sleeves + Higher Crew Neck)</span>
+          </div>
+          <div class="worked-flow">
+            <div class="worked-node">
+              <span class="worked-tag">GMIR Parse</span>
+              <code>D = {knit_tshirt, regular_relaxed, cotton_jersey}</code>
+              <code>C = {high_crew, flutter_sleeve}</code>
+            </div>
+            <div class="worked-node">
+              <span class="worked-tag">01 Composition</span>
+              <span>Retrieve bodice (<code>P<sub>A</sub> = 100 cm</code>), swap flutter sleeve, raise front neck <code>+1.5 cm</code></span>
+            </div>
+            <div class="worked-node">
+              <span class="worked-tag">02 Grading</span>
+              <span>Ease <code>E = 18 cm</code> &rArr; <code>P<sub>P</sub> = 106 cm</code>, scale bodice width <code>s = 1.06</code></span>
+            </div>
+            <div class="worked-node">
+              <span class="worked-tag">03–04 Fit &amp; Shrink</span>
+              <span>Fit <code>A<sub>cap</sub> &approx; A<sub>f</sub> + A<sub>b</sub></code>, remap notches <code>N</code>, apply <code>&rho; = 0.04 &rArr; s<sub>sh</sub> = 1.042</code> &rarr; <strong>AAMA DXF</strong></span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 

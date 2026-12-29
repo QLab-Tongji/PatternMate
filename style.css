@@ -156,13 +156,20 @@ body {
 
 .authors {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.35rem 1.25rem;
-  max-width: 820px;
-  margin: 0 auto 0.65rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.42rem;
+  max-width: 920px;
+  margin: 0 auto 0.75rem;
   font-size: 1rem;
   font-weight: 500;
+}
+
+.authors-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.35rem;
 }
 
 .authors sup {
@@ -510,6 +517,184 @@ body {
   color: var(--ink-faint);
 }
 
+/* Rule-Based Parameter Transfer */
+.transfer-pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+}
+
+.transfer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.transfer-figure {
+  margin: 0;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0.95rem;
+}
+
+.transfer-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-md);
+  cursor: zoom-in;
+}
+
+.transfer-figcap {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+  line-height: 1.5;
+}
+
+.transfer-figcap code,
+.step-desc code,
+.worked-node code {
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  background: var(--surface);
+  border: 1px solid #ececec;
+  border-radius: 4px;
+  padding: 0.1rem 0.35rem;
+  color: var(--ink);
+}
+
+.transfer-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.step-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.step-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.45rem;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.step-badge img {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.step-formula {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.18rem 0.55rem;
+}
+
+.step-title {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.4rem;
+  color: var(--ink);
+}
+
+.step-desc {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.62;
+  color: var(--ink-muted);
+}
+
+.worked-strip {
+  margin-top: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.3rem;
+}
+
+.worked-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.9rem;
+}
+
+.worked-head img {
+  width: 15px;
+  height: 15px;
+}
+
+.worked-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.worked-node {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.worked-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
 /* Minimal Footer */
 .footer {
   padding: 3rem 0 3.5rem;
@@ -577,10 +762,16 @@ body {
   cursor: pointer;
 }
 
+@media (max-width: 900px) {
+  .transfer-grid { grid-template-columns: 1fr; }
+  .worked-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 640px) {
   .nav-links { display: none; }
   .section { padding: 3.5rem 0; }
   .pattern-card { width: 340px; }
   .pattern-pair { grid-template-columns: 110px 1fr; }
   .pattern-garment, .pattern-dxf { height: 155px; }
+  .worked-flow { grid-template-columns: 1fr; }
 }
