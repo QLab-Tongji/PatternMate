@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PatternMate — Beyond Simulation (CHI 2027)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Minimal Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <img class="brand-mosaic" src="assets/mosaic/swatch-01.svg" alt="" aria-hidden="true" />
+        <span>PatternMate</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#video">Video</a>
+        <a href="#field-study">Field Study</a>
+        <a href="#user-patterns">Generated Patterns</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero & Teaser -->
+    <section class="hero">
+      <div class="container">
+        <div class="venue-tag">
+          <img src="assets/mosaic/swatch-02.svg" alt="" aria-hidden="true" />
+          <span>ACM CHI 2027</span>
+        </div>
+
+        <h1 class="hero-title">
+          Beyond Simulation: Making Tacit Knowledge Computable for Manufacturing-Oriented Apparel Personalization
+        </h1>
+
+        <div class="authors">
+          <span>Xuechen Li<sup>1</sup></span>
+          <span>Ming Yin<sup>2</sup></span>
+          <span>Xiyu Xie<sup>1</sup></span>
+          <span>Jianuo Wu<sup>3</sup></span>
+          <span>Jiayue Liu<sup>1</sup></span>
+          <span>Yanzhen Chen<sup>1</sup></span>
+          <span>Guanhong Liu<sup>1†</sup></span>
+          <span>Qing Chen<sup>1†</sup></span>
+        </div>
+
+        <div class="affiliations">
+          <span><sup>1</sup>College of Design and Innovation, Tongji University</span>
+          <span><sup>2</sup>School of Design, Jiangnan University</span>
+          <span><sup>3</sup>College of Textiles and Clothing, Qingdao University</span>
+        </div>
+        <div class="author-notes">†Corresponding authors</div>
+
+        <div class="action-bar">
+          <a class="btn btn-dark" href="#abstract">Paper</a>
+          <a class="btn" href="#video">Video</a>
+          <a class="btn" href="assets/docs/Field_Study_Report.pdf" target="_blank" rel="noopener">Field Study Report (PDF)</a>
+          <a class="btn" href="https://github.com/QLab-Tongji/PatternMate" target="_blank" rel="noopener">Code (GitHub)</a>
+          <a class="btn" href="https://huggingface.co/" target="_blank" rel="noopener">Dataset (Hugging Face)</a>
+        </div>
+
+        <figure class="teaser-frame">
+          <img
+            src="assets/figures/teaser.jpg"
+            alt="Overview and motivation of PatternMate and GMIR"
+            data-zoom
+            data-caption="Overview and motivation of PatternMate and GMIR."
+          />
+          <figcaption class="teaser-caption">
+            <strong>Overview and Motivation.</strong> We externalize tacit manufacturing knowledge from authentic factory CAD data into <strong>GMIR</strong> and instantiate it in <strong>PatternMate</strong>—bridging personalized apparel intent with editable, manufacturing-oriented 2D DXF patterns.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="mosaic-divider" aria-hidden="true"></div>
+
+    <!-- Abstract -->
+    <section id="abstract" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-label">
+              <img src="assets/mosaic/swatch-03.svg" alt="" aria-hidden="true" />
+              <span>Abstract</span>
+            </div>
+            <h2 class="section-title">Bridging Subjective Intent and Physical Fabrication</h2>
+          </div>
+        </div>
+        <p class="abstract-body">
+          Since the Industrial Revolution, centralized mass apparel manufacturing has often overlooked individual differences; while AI promises to reverse this production relationship, current generative models lack the manufacturing semantics required for physical fabrication beyond simulation. To understand which tacit semantics can be formalized, how to integrate them, and how to re-center manufacturing around individuals, we conducted a two-phase field study with apparel manufacturers. Drawing on these findings, we propose the <strong>Garment Manufacturing Intermediate Representation (GMIR)</strong>, a computable bridge externalizing tacit production knowledge across design semantics, component types, piece and line roles, and assembly notches. Instantiated in <strong>PatternMate</strong>, GMIR translates user intent into deterministic queries to retrieve, recompose, and locally adapt production-verified CAD blocks into editable, AAMA-compliant DXF patterns for expert review. Evaluated through a 27-participant user study, paired expert pattern reviews, and five physical garments, our work offers critical reflections and actionable implications on how computable manufacturing semantics align apparel personalization with real-world production.
+        </p>
+      </div>
+    </section>
+
+    <div class="mosaic-divider" aria-hidden="true"></div>
+
+    <!-- Walkthrough Video -->
+    <section id="video" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-label">
+              <img src="assets/mosaic/swatch-04.svg" alt="" aria-hidden="true" />
+              <span>Walkthrough Video</span>
+            </div>
+            <h2 class="section-title">PatternMate Demo</h2>
+          </div>
+        </div>
+        <div class="video-wrap">
+          <video controls playsinline preload="metadata" poster="assets/figures/teaser.jpg">
+            <source src="assets/video/demo.mp4" type="video/mp4" />
+            <track kind="subtitles" src="assets/video/subtitles.vtt" srclang="en" label="English" default />
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <div class="mosaic-divider" aria-hidden="true"></div>
+
+    <!-- Formative Field Study Horizontal Carousel -->
+    <section id="field-study" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-label">
+              <img src="assets/mosaic/swatch-05.svg" alt="" aria-hidden="true" />
+              <span>Fieldwork</span>
+            </div>
+            <h2 class="section-title">Formative Field Study Across Four Supply-Chain Sites</h2>
+          </div>
+          <div class="controls">
+            <a class="ctrl-btn" style="display:inline-flex;align-items:center;text-decoration:none;background:#111;color:#fff;border-color:#111;" href="assets/docs/Field_Study_Report.pdf" target="_blank" rel="noopener">Full Report (PDF) ↗</a>
+            <button class="ctrl-btn" data-toggle-marquee="field-marquee">Pause</button>
+            <button class="ctrl-btn" data-reverse-marquee="field-marquee">Reverse</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee-viewport">
+        <div id="field-marquee" class="marquee-track" style="--duration: 58s;"></div>
+      </div>
+    </section>
+
+    <div class="mosaic-divider" aria-hidden="true"></div>
+
+    <!-- User Study Patterns Horizontal Carousel (White-BG Black-Line DXFs) -->
+    <section id="user-patterns" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-label">
+              <img src="assets/mosaic/swatch-06.svg" alt="" aria-hidden="true" />
+              <span>User Study Outputs · N = 27</span>
+            </div>
+            <h2 class="section-title">Personalized Designs &amp; Generated 2D DXF Patterns</h2>
+          </div>
+          <div class="controls">
+            <button class="ctrl-btn" data-toggle-marquee="pattern-marquee">Pause</button>
+            <button class="ctrl-btn" data-reverse-marquee="pattern-marquee">Reverse</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee-viewport">
+        <div id="pattern-marquee" class="marquee-track reverse" style="--duration: 85s;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      PatternMate · ACM CHI 2027 ·
+      <a href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener">MITNC-1.0 License</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Close">&times;</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

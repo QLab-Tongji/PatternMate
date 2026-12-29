@@ -1,0 +1,205 @@
+WEBVTT
+
+00:00.000 --> 00:02.090
+Generative AI lowers the barrier to fashion design,
+
+00:02.090 --> 00:04.240
+but generation does not necessarily mean manufacturability.
+
+00:06.000 --> 00:08.200
+Current AI-generated patterns still differ from industrial requirements,
+
+00:08.200 --> 00:11.020
+as many manufacturing rules rely on pattern makers’ expertise.
+
+00:12.090 --> 00:15.280
+Our project aims to structure this implicit knowledge
+
+00:15.280 --> 00:20.170
+and enable AI to bridge personalized design with real-world garment manufacturing.
+
+00:21.210 --> 00:25.060
+Through field studies and interviews with professional pattern makers,
+
+00:25.060 --> 00:29.250
+we found that practical pattern making depends heavily on retrieving, recombining, and adapting existing patterns,
+
+00:29.250 --> 00:32.120
+while manufacturing knowledge in CAD files remains unstructured.
+
+00:32.120 --> 00:35.010
+Traditional garment production typically involves technical specification,
+
+00:35.010 --> 00:37.200
+pattern making,
+
+00:37.200 --> 00:40.090
+sample fitting and revision,
+
+00:40.090 --> 00:42.280
+pattern grading.
+
+00:42.280 --> 00:45.170
+The process relies on repeated communication between designers and pattern makers,
+
+00:45.280 --> 00:48.170
+resulting in longer production cycles and limited flexibility for personalized needs.
+
+00:48.170 --> 00:50.290
+We compared existing AI-generated patterns with real production patterns
+
+00:50.290 --> 00:52.260
+and found significant gaps in style understanding,
+
+00:52.260 --> 00:54.230
+pattern-piece structure,
+
+00:54.230 --> 00:56.200
+geometric accuracy,
+
+00:56.200 --> 00:58.170
+and manufacturing annotations,
+
+00:58.170 --> 01:00.140
+limiting their direct application in industrial production.
+
+01:00.140 --> 01:02.120
+Based on the above research and practical exploration, our project focuses on the following 4 design considerations.
+
+01:07.120 --> 01:29.190
+ET_Industrial CAD Pattern Cleaning
+
+01:07.120 --> 01:10.160
+We first cleaned the raw CAD patterns by removing invalid files,
+
+01:10.160 --> 01:13.200
+standardizing formats, eliminating irrelevant layers,
+
+01:13.200 --> 01:19.000
+and checking pattern completeness to prepare the data for annotation and AI modeling.
+
+01:29.190 --> 01:44.000
+Our Custom GMIR Annotation Platform
+
+01:29.190 --> 01:32.230
+Next, we conducted five rounds of structured annotation on real CAD patterns,
+
+01:32.230 --> 01:35.100
+labeling design semantics, component types, piece roles, line roles,
+
+01:35.100 --> 01:38.160
+and notch matching points across 62 T-shirts and 31 shirts,
+
+01:38.160 --> 01:43.130
+transforming expert pattern-making knowledge into AI-understandable garment knowledge.
+
+01:44.000 --> 01:45.140
+Based on these findings, we developed PatternMate,
+
+01:45.140 --> 01:48.240
+an AI-assisted design system that bridges user design intentions and garment manufacturing.
+
+01:48.240 --> 01:50.230
+1.Users input body measurements to create a personalized body profile.
+
+01:50.230 --> 01:53.160
+The system converts these measurements into garment parameters through a parametric body model.
+
+01:53.270 --> 01:57.010
+2.Users describe garment requirements through natural language,
+
+01:57.010 --> 02:01.110
+including style, silhouette, and usage scenarios, and select reference images.
+
+02:04.090 --> 02:06.080
+The system uses LLM to interpret user intentions,
+
+02:06.080 --> 02:09.050
+extract semantic attributes such as garment category, style, and fit, and recommend matching designs.
+
+02:09.190 --> 02:13.150
+3.Users customize garment components such as collars and sleeves,
+
+02:14.000 --> 02:15.130
+select fabrics, colors,
+
+02:15.240 --> 02:18.100
+and manufacturing details,
+
+02:18.100 --> 02:20.260
+and input print requirements to generate personalized patterns.
+
+02:20.260 --> 02:23.120
+The system uses a structured garment knowledge base for component-level editing,
+
+02:23.120 --> 02:27.140
+generates customized prints, and adjusts their placement and visual effects based on user preferences.
+
+02:32.000 --> 02:40.000
+ET_Editing
+
+02:32.000 --> 02:34.090
+The system uses a a ctual production validated CAD pattern library
+
+02:34.090 --> 02:36.180
+to generate manufacturing-ready DXF files through pattern retrieval,
+
+02:36.180 --> 02:38.270
+assembly, and parametric adaptation,
+
+02:38.270 --> 02:40.000
+followed by geometric validation.
+
+02:40.000 --> 02:43.050
+The generated production files enter the manufacturing process,
+
+02:43.050 --> 02:46.160
+including fabric layout, cutting, sewing, finishing, and quality inspection,
+
+02:46.160 --> 02:50.180
+transforming digital patterns into physical garments.
+
+02:53.220 --> 03:01.100
+P14 | 79F | Hunched back & forward shoulders
+
+02:53.220 --> 02:57.240
+Through PatternMate, we explored how AI can bridge personalized design and real-world garment manufacturing,
+
+02:57.240 --> 03:01.100
+completing an end-to-end workflow from requirement input to physical garment validation.
+
+03:01.100 --> 03:15.130
+P06 | 47F | Broad shoulders & slight belly
+
+03:01.100 --> 03:05.120
+Our exploration shows that AI is not a replacement for designers or manufacturers,
+
+03:05.120 --> 03:09.140
+but a mediator that enables new forms of creativity and collaboration.
+
+03:10.050 --> 03:14.070
+Future garment manufacturing can move beyond standardized templates toward a more human-centered approach,
+
+03:14.070 --> 03:18.090
+embracing diverse bodies, aesthetics, and expressions.
+
+03:15.130 --> 03:26.230
+P07 | 51M | Robust build & larger waist
+
+03:23.070 --> 03:26.230
+We also found that intelligent manufacturing requires not only technical solutions,
+
+03:26.230 --> 03:31.260
+P16 | 21F | Slim figure & defined waist
+
+03:26.230 --> 03:31.260
+but also the integration of manufacturing knowledge,
+
+03:31.260 --> 03:39.260
+P21 | 45F | Balanced figure & defined curves
+
+03:31.260 --> 03:35.260
+cultural aesthetics, and human creativity,
+
+03:35.260 --> 03:39.260
+balancing AI assistance with human autonomy.
