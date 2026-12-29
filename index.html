@@ -7,12 +7,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
 
-  <!-- Minimal Top Navigation -->
-  <header class="topbar">
+  <!-- Minimal Top Navigation with Animated Pixel-Mosaic Background -->
+  <header class="topbar" id="topbar">
+    <canvas id="topbar-mosaic" class="topbar-mosaic" aria-hidden="true"></canvas>
     <div class="topbar-inner">
       <a href="#top" class="brand">
         <img class="brand-mosaic" src="assets/mosaic/swatch-01.svg" alt="" aria-hidden="true" />
@@ -311,6 +312,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>

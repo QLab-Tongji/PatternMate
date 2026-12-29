@@ -36,23 +36,37 @@ body {
   overflow-x: hidden;
 }
 
-/* Minimal Sticky Topbar — Signature Warm Yellow Mosaic Gradient */
+/* Minimal Sticky Topbar — Animated Light-Yellow Pixel-Mosaic Grid */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 50;
+  overflow: hidden;
   background: linear-gradient(
     90deg,
-    rgba(255, 248, 222, 0.94) 0%,
-    rgba(252, 233, 168, 0.92) 48%,
-    rgba(245, 241, 204, 0.94) 100%
+    rgba(255, 252, 235, 0.92) 0%,
+    rgba(254, 243, 194, 0.9) 48%,
+    rgba(248, 244, 208, 0.92) 100%
   );
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(226, 186, 78, 0.36);
+  border-bottom: 1px solid rgba(226, 186, 78, 0.42);
+  box-shadow: 0 2px 14px rgba(243, 193, 62, 0.08);
+}
+
+.topbar-mosaic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .topbar-inner {
+  position: relative;
+  z-index: 1;
   max-width: 1120px;
   margin: 0 auto;
   padding: 0.85rem 1.5rem;
@@ -71,6 +85,11 @@ body {
   font-weight: 700;
   font-size: 1.02rem;
   letter-spacing: -0.02em;
+  padding: 0.2rem 0.55rem 0.2rem 0.3rem;
+  border-radius: 8px;
+  background: rgba(255, 253, 244, 0.62);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .brand-mosaic {
@@ -82,14 +101,19 @@ body {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.6rem;
+  gap: 1.35rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 253, 245, 0.58);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .nav-links a {
   text-decoration: none;
-  color: #4a3f1d;
+  color: #3a3012;
   font-size: 0.88rem;
-  font-weight: 500;
+  font-weight: 600;
   transition: color 0.15s ease;
 }
 
