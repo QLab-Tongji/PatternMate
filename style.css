@@ -709,10 +709,11 @@ body {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   font-family: var(--font-mono);
-  font-size: 0.82rem;
-  line-height: 1.7;
+  font-size: 0.81rem;
+  line-height: 1.72;
   color: var(--ink);
-  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 /* Minimal Footer */
