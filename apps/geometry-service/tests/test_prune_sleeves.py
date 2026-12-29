@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "apps" / "geometry-service"))
-sys.path.insert(0, str(ROOT / "_handoff_pack" / "scripts"))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 from simple_compose import (  # noqa: E402
     _annotate,

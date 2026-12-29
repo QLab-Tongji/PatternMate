@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "apps" / "geometry-service"))
-sys.path.insert(0, str(ROOT / "_handoff_pack" / "scripts"))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 from preview_outline import build_closed_preview_outline
 

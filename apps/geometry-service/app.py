@@ -48,8 +48,8 @@ _load_dotenv(ROOT / ".env")
 _load_dotenv(Path(__file__).resolve().parent / ".env")
 READY = ROOT / "data" / "ir" / "v1_rule_ready"
 if not READY.exists():
-    READY = ROOT / "_handoff_pack" / "v1_rule_ready"
-HANDOFF_SCRIPTS = ROOT / "_handoff_pack" / "scripts"
+    READY = ROOT / "data" / "ir" / "v1_rule_ready"
+HANDOFF_SCRIPTS = ROOT / "scripts"
 if HANDOFF_SCRIPTS.exists():
     sys.path.insert(0, str(HANDOFF_SCRIPTS))
 PUBLIC_ROOT = ROOT / "public"
@@ -64,7 +64,7 @@ from review_ledger import append_review_decision, read_review_history
 TSHIRT_V2 = ROOT / "data" / "ir" / "tshirt_v2" / "pattern_ir"
 SHIRT_V2 = ROOT / "data" / "ir" / "shirt_v2" / "pattern_ir"
 PATTERN_CATALOG_PATH = ROOT / "packages" / "catalogs" / "src" / "pattern-options.v1.json"
-DXF_INDEX = build_dxf_index((ROOT / "data" / "seed" / "dxf", ROOT / "tmp", ROOT / "_handoff_pack"))
+DXF_INDEX = build_dxf_index((ROOT / "data" / "seed" / "dxf", ROOT / "tmp"))
 IR_INDEX = build_index(READY, TSHIRT_V2, SHIRT_V2)
 for _case_id, _ir in IR_INDEX.items():
     _match = DXF_INDEX.get(_case_id.upper())

@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "apps" / "geometry-service"))
-sys.path.insert(0, str(ROOT / "_handoff_pack" / "scripts"))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 from shirt_side_seam import morph_body_side_seams  # noqa: E402
 from shirt_strategy import COLLAR_SWAP_ROLES, swap_plan  # noqa: E402

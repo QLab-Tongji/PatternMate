@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "apps" / "geometry-service"))
-sys.path.insert(0, str(ROOT / "_handoff_pack" / "scripts"))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 from shirt_sleeve_fit import fit_knit_sleeves, fit_sleeves_to_armholes, infer_armholes  # noqa: E402
 

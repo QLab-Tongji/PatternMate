@@ -16,7 +16,7 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
-_HANDOFF_SCRIPTS = Path(__file__).resolve().parents[2] / "_handoff_pack" / "scripts"
+_HANDOFF_SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 if _HANDOFF_SCRIPTS.is_dir() and str(_HANDOFF_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_HANDOFF_SCRIPTS))
 

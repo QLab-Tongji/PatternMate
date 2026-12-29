@@ -41,7 +41,7 @@ from donor_similarity import rank_donors, score_piece_to_host
 from geometry_ops import bounds_of_entities, transform_entity
 from tryon_descriptor import build_tryon_descriptor
 
-_HANDOFF_SCRIPTS = Path(__file__).resolve().parents[2] / "_handoff_pack" / "scripts"
+_HANDOFF_SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 if _HANDOFF_SCRIPTS.is_dir() and str(_HANDOFF_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_HANDOFF_SCRIPTS))
 

@@ -10,7 +10,7 @@
     "test": "node src/compositionDraft.test.mjs && node src/uiClarity.test.mjs",
     "test:ui": "node src/uiClarity.test.mjs",
     "geometry": "bash scripts/run-geometry.sh",
-    "test:geometry": "cd apps/geometry-service && PYTHONPATH=\"$PWD:$PWD/../../_handoff_pack/scripts\" CHI27_ROOT=\"$PWD/../..\" .venv/bin/python -m unittest discover -s tests -v"
+    "test:geometry": "cd apps/geometry-service && PYTHONPATH=\"$PWD:$PWD/../../scripts\" CHI27_ROOT=\"$PWD/../..\" .venv/bin/python -m unittest discover -s tests -v"
   },
   "dependencies": {
     "@vitejs/plugin-react": "4.3.4",

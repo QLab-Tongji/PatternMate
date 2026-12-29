@@ -57,7 +57,7 @@ python3 -m unittest discover -s apps/geometry-service/tests -p 'test_piece_topol
 | :--- | :--- |
 | `src/`, `packages/catalogs/` | React + TypeScript UI and garment/fabric catalogs |
 | `apps/geometry-service/` | GMIR retrieval, composition, grading, validation & DXF export |
-| `_handoff_pack/scripts/` | Core geometry, morphing & R12 AAMA DXF routines |
+| `scripts/` | Core geometry, morphing, DXF export & runner scripts |
 | `apps/ai-service/`, `workers/api/` | Optional LLM intent parsing & preview integrations |
 | `tools/gmir-annotator/` | Bilingual (`EN / 中文`) five-stage GMIR annotation platform |
 | `research/` | Statistical verification & figure scripts for Section 7 |
